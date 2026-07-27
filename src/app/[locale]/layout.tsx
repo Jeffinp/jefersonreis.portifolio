@@ -1,7 +1,11 @@
 import type { Metadata } from 'next'
 import { Sora, Plus_Jakarta_Sans } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
-import { getMessages, setRequestLocale } from 'next-intl/server'
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { ThemeProvider, LenisProvider } from '@/components/providers'
 import { Analytics } from '@/components/analytics'
@@ -100,6 +104,7 @@ export default async function LocaleLayout({
 
   // Carregar mensagens
   const messages = await getMessages()
+  const t = await getTranslations('a11y')
 
   return (
     <html
@@ -112,17 +117,18 @@ export default async function LocaleLayout({
           href="#main"
           className="bg-primary text-primary-foreground focus-visible:ring-ring sr-only rounded-md px-4 py-2 text-sm font-medium focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
         >
-          {locale === 'pt' ? 'Pular para o conteúdo' : 'Skip to main content'}
+          {t('skipToContent')}
         </a>
         <ThemeProvider>
           <LenisProvider>
             <NextIntlClientProvider messages={messages}>
               {children}
+              {/* Dentro do provider: os widgets consomem traduções */}
+              <WhatsAppFloatingButton />
+              <DiscordFloatingButton />
             </NextIntlClientProvider>
           </LenisProvider>
         </ThemeProvider>
-        <WhatsAppFloatingButton />
-        <DiscordFloatingButton />
         <Analytics />
       </body>
     </html>

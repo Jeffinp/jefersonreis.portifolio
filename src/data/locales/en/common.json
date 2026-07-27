@@ -1,4 +1,36 @@
 {
+  "site": {
+    "description": "Full Stack Developer with 9+ years of experience in React, Next.js and Node.js."
+  },
+  "meta": {
+    "title": "Jeferson Reis — Full Stack Developer",
+    "description": "Full Stack Developer with 9+ years of experience. Projects in React, Next.js, TypeScript and Node.js. Based in Camaçari, Brazil — working remotely.",
+    "ogDescription": "Full Stack Developer with 9+ years of experience in React, Next.js and Node.js.",
+    "keywords": "developer portfolio, full stack developer, react developer, next.js developer, typescript developer, web projects"
+  },
+  "seo": {
+    "jobTitle": "Full-Stack Developer",
+    "serviceName": "Web Development"
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content"
+  },
+  "carousel": {
+    "previous": "Previous project",
+    "next": "Next project",
+    "pagination": "Project pagination",
+    "goToSlide": "Go to slide {index}"
+  },
+  "widgets": {
+    "whatsappAria": "Send a message on WhatsApp",
+    "whatsappMessage": "Hi! I found you through your portfolio and I'd like to know more about your services. 📞⚡",
+    "discordAria": "Join on Discord"
+  },
+  "footer": {
+    "quickLinks": "Quick Links",
+    "social": "Social",
+    "rights": "All rights reserved."
+  },
   "navigation": {
     "home": "Home",
     "about": "About",

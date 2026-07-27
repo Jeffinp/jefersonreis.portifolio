@@ -1,4 +1,36 @@
 {
+  "site": {
+    "description": "Desenvolvedor Full Stack com 9+ anos de experiência em React, Next.js e Node.js."
+  },
+  "meta": {
+    "title": "Jeferson Reis — Desenvolvedor Full Stack",
+    "description": "Desenvolvedor Full Stack com 9+ anos de experiência. Projetos em React, Next.js, TypeScript e Node.js. Base em Camaçari, BA — trabalho remoto.",
+    "ogDescription": "Desenvolvedor Full Stack com 9+ anos de experiência em React, Next.js e Node.js.",
+    "keywords": "portfólio desenvolvedor, desenvolvedor full stack, desenvolvedor react, desenvolvedor next.js, desenvolvedor typescript, projetos web"
+  },
+  "seo": {
+    "jobTitle": "Desenvolvedor Full Stack",
+    "serviceName": "Desenvolvimento Web"
+  },
+  "a11y": {
+    "skipToContent": "Pular para o conteúdo"
+  },
+  "carousel": {
+    "previous": "Projeto anterior",
+    "next": "Próximo projeto",
+    "pagination": "Paginação dos projetos",
+    "goToSlide": "Ir para slide {index}"
+  },
+  "widgets": {
+    "whatsappAria": "Enviar mensagem no WhatsApp",
+    "whatsappMessage": "Olá! Vim pelo seu portfólio e gostaria de saber mais sobre seus serviços. 📞⚡",
+    "discordAria": "Entrar no Discord"
+  },
+  "footer": {
+    "quickLinks": "Links Rápidos",
+    "social": "Redes Sociais",
+    "rights": "Todos os direitos reservados."
+  },
   "navigation": {
     "home": "Início",
     "about": "Sobre",

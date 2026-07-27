@@ -59,6 +59,11 @@
     ]
   },
   "tag-social-nfc": {
+    "thumbnailAlt": "Tag Social NFC — app and admin panel",
+    "imageAlts": [
+      "Main screen of the Flutter app",
+      "NFC tag writing interface by tap"
+    ],
     "title": "Tag Social NFC",
     "description": "Complete ecosystem for writing and managing NFC tags with social profiles — Flutter app, NestJS API and Next.js admin panel",
     "longDescription": "SaaS product built for the client Marcelo Guimarães, made of three integrated layers: a cross-platform mobile app (Flutter) that lets users configure their social links and write them to physical NFC tags by tap; a serverless backend API (NestJS + Firebase Functions) responsible for business rules, tag activation and metrics; and a web admin panel (Next.js + Tailwind + Recharts) for user management, control of issued codes/tags and statistics.\n\nThe solution uses NDEF, the universal NFC standard, so any Android or iOS smartphone can read the data without installing an extra app. The Codes module ensures only paying customers can activate their tags, making the system ready to be sold commercially.",
@@ -92,6 +97,8 @@
     ]
   },
   "assistente-vendas-ia": {
+    "thumbnailAlt": "AI Sales Assistant",
+    "imageAlts": ["AI Sales Assistant"],
     "title": "AI Sales Assistant",
     "description": "CRM with conversational AI over WhatsApp for a freight company",
     "longDescription": "Complete CRM system with WhatsApp integration and conversational AI (GPT-4.1) for 24/7 support, lead qualification and automated quotes.",
@@ -126,6 +133,8 @@
     ]
   },
   "flyserv-drones": {
+    "thumbnailAlt": "FlyServ Drones",
+    "imageAlts": ["Services", "Contact"],
     "title": "FlyServ Drones",
     "description": "Corporate website for a drone services company",
     "longDescription": "Professional website for a drone services company, showcasing portfolio, services and case studies with modern design and animations."
@@ -146,6 +155,8 @@
     ]
   },
   "portfolio": {
+    "thumbnailAlt": "Personal Portfolio",
+    "imageAlts": ["Skills"],
     "title": "Personal Portfolio",
     "description": "Personal portfolio built with Next.js 16.1, React 19.2, TypeScript 5 and a modern component architecture",
     "longDescription": "Modern portfolio built on a current stack: Next.js 16.1.6 (App Router), React 19.2, TypeScript 5 and Tailwind CSS v4. The project uses next-intl for internationalization (PT/EN), Radix UI for accessible primitives, Framer Motion for animation, Embla Carousel for interactive components, validation with React Hook Form + Zod and style organization with tailwind-merge and class-variance-authority."
@@ -215,6 +226,13 @@
     ]
   },
   "orka-iot": {
+    "thumbnailAlt": "Orka — IoT SaaS dashboard",
+    "imageAlts": [
+      "Main dashboard with the equipment map",
+      "Real-time time-series monitoring",
+      "Remote sensor calibration interface",
+      "Device management with heartbeat and global status"
+    ],
     "title": "Orka — IoT SaaS Platform",
     "description": "Global SaaS platform for real-time IoT sensor monitoring and control — Go, Angular 21 and TimescaleDB",
     "longDescription": "Orka is a high-performance SaaS platform for controlling and monitoring IoT hardware. It ingests millions of real-time telemetry points (pH, temperature, ORP) over MQTT and lets users send calibration commands and change sensor parameters remotely from anywhere in the world. It actively serves Brazil, the United States and Spanish-speaking countries, with a multi-tenant architecture that fully isolates data per company.\n\nThe Go backend implements synchronous execution over MQTT with correlated channels (req_id + timeout), the Unit of Work pattern on top of GORM for atomic transactions, sentinel errors carrying domain, code and automatic translation, and TimescaleDB hypertables for on-the-fly compression and aggregation of time series.\n\nThe Angular 21 frontend uses the Slice/Updater/Store pattern with Signals for fine-grained reactivity, Feature-Sliced Design, a reusable withRequestStatus() and Silent Refresh with HttpOnly cookies for resilient sessions.",
@@ -233,6 +251,16 @@
     ]
   },
   "carematch": {
+    "thumbnailAlt": "CareMatch — mobile app login screen",
+    "imageAlts": [
+      "CareMatch app login screen",
+      "Profile selection — patient or professional",
+      "Onboarding with identity verification",
+      "Identity verified through KYC",
+      "Shift selection and dynamic pricing",
+      "Professional home screen with shifts and earnings",
+      "Professional profile on CareMatch"
+    ],
     "title": "CareMatch — Health-Tech Platform",
     "description": "Home care platform connecting patients to professionals — .NET 10 backend, Expo/React Native app, Rust realtime gateway, PostGIS and PIX (Asaas)",
     "longDescription": "As CTO and co-founder, I design the architecture and lead engineering at CareMatch — a platform that connects patients to caregivers, nursing technicians and nurses for home care, with every professional verified (identity, background check and professional council registration) before taking a shift.\n\nBackend (.NET 10 / ASP.NET Core): Clean Architecture in C# with Entity Framework Core 10 on PostgreSQL 18 + PostGIS 3.6. MediatR for the use-case pipeline, FluentValidation and JWT authentication (short-lived access + refresh) with Argon2id and a Redis blacklist. Domains for bookings/shifts (12h–48h), multi-factor dynamic pricing, payments, chat, moderation, compliance and auditing.\n\nRust realtime gateway: chat and presence run on a dedicated Rust microservice (axum/tokio) that handles only the WebSocket transport (JWT validation, in-memory groups and Redis fan-out), while .NET keeps persistence, moderation and ACLs. The bridge is made of Redis channels (.NET publishes to rt:{group}, the gateway delivers to the group), drastically cutting RAM per connection and eliminating GC pauses under peak load.\n\nMobile app (Expo SDK 56 / React Native 0.85 / React 19): Expo Router with typed routes, Zustand with selective persistence, tokens only in expo-secure-store, PIX payment via QR Code and real-time chat. It covers onboarding with 2FA and KYC, geospatial professional search, shift booking with price preview, the professional dashboard and two-way reviews.\n\nIntegrations: Asaas (PIX charges, commission split and DICT), Didit (KYC), InfoSimples (background checks + council registration verification), Twilio Verify (OTP), Evolution API (self-hosted WhatsApp), Expo Push and SendGrid. Observability with Prometheus and Sentry, dockerized deployment on a VPS.",
@@ -251,6 +279,8 @@
     ]
   },
   "carematch-web": {
+    "thumbnailAlt": "CareMatch Web — corporate landing page",
+    "imageAlts": ["CareMatch corporate landing page"],
     "title": "CareMatch Web",
     "description": "CareMatch corporate landing page — Next.js 16, React 19, Tailwind v4, SEO with JSON-LD and GEO for AI engines",
     "longDescription": "CareMatch's corporate website, built as the product showcase and the entry point for app downloads. As CTO, I defined the stack and the SEO/content standard.\n\nBuilt with Next.js 16 (App Router) and React 19, styled with Tailwind CSS v4 (CSS-first setup with @theme tokens) and shadcn/ui components. It includes pages for patients and professionals, transparent pricing (12h to 48h shifts, with explicit commission and operating fee), FAQ, security/compliance and terms.\n\nThe differentiator is the discovery layer: structured SEO with JSON-LD (Organization, WebSite, FAQPage, Service, MobileApplication) and GEO (Generative Engine Optimization) — robots with an explicit allowlist for AI crawlers (GPTBot, ClaudeBot, Perplexity-Bot) and a curated llms.txt, making the site citable by AI assistants beyond traditional Google indexing. Dark mode via next-themes, accessibility (visible focus, prefers-reduced-motion) and continuous deployment on Vercel.",
@@ -341,6 +371,12 @@
     ]
   },
   "osjeff": {
+    "thumbnailAlt": "OSjeff — desktop with windows, dock and native apps",
+    "imageAlts": [
+      "OSjeff running — window animations and apps",
+      "OSjeff desktop with compositor, dock and wallpaper",
+      "Task manager showing real threads with CPU accounting"
+    ],
     "title": "OSjeff",
     "description": "x86_64 operating system written from scratch in Rust — bootloader, kernel, preemptive scheduler and its own GUI, with no Linux underneath",
     "longDescription": "OSjeff is a bare-metal operating system for the x86_64 architecture, built from scratch in Rust nightly and Assembly, running with no dependency on Linux or any underlying OS — only the bootloader (BIOS/UEFI) and its own kernel.\n\nThe kernel implements a real preemptive scheduler: the context switch is forced inside the PIT timer handler at 250Hz, saving and restoring every register through naked Assembly functions (iretq) — a thread looping forever without yielding gives up the CPU only because the timer preempts it. Memory management uses a thread-safe heap allocator implementing Rust's GlobalAlloc trait, enabling Vec, String and Box inside the kernel without libc, with a free list and automatic coalescing of free blocks.\n\nThe graphics layer uses a compositor with damage tracking: instead of redrawing the whole screen every frame, it caches the static layer (wallpaper + idle windows), computes the damage rectangle and blits only the affected region to VRAM — cost O(window), not O(screen). It renders at 1024×768 in 32-bit color with double buffering.\n\nThe system ships its own drivers (PS/2 keyboard and mouse over IRQ, ATA-PIO disk, NE2000 NIC with an IPv4/ICMP stack that answers ping, RTC), the OJFS filesystem for saving/loading files, copy/paste between apps and 4 native applications (Terminal, text editor, task manager and calculator). All pure logic (parser, editor, window geometry, heap, filesystem) lives in a no_std library testable on the host, with 152 tests and ~98% coverage.",

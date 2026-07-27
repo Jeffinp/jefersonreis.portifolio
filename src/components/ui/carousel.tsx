@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import type { EmblaOptionsType } from 'embla-carousel'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { Button } from './button'
 
 interface CarouselProps {
@@ -22,6 +23,7 @@ export function Carousel({
   showControls = true,
   showDots = true,
 }: CarouselProps) {
+  const t = useTranslations('carousel')
   const slides = React.Children.toArray(children)
   const [emblaRef, emblaApi] = useEmblaCarousel(options)
   const [selectedIndex, setSelectedIndex] = useState(0)
@@ -98,7 +100,7 @@ export function Carousel({
             size="icon"
             className="bg-background/75 border-border/70 hover:bg-background absolute top-1/2 left-3 -translate-y-1/2 rounded-full shadow-lg backdrop-blur"
             onClick={scrollPrev}
-            aria-label="Projeto anterior"
+            aria-label={t('previous')}
           >
             <ChevronLeft className="h-4 w-4" />
           </Button>
@@ -107,7 +109,7 @@ export function Carousel({
             size="icon"
             className="bg-background/75 border-border/70 hover:bg-background absolute top-1/2 right-3 -translate-y-1/2 rounded-full shadow-lg backdrop-blur"
             onClick={scrollNext}
-            aria-label="Próximo projeto"
+            aria-label={t('next')}
           >
             <ChevronRight className="h-4 w-4" />
           </Button>
@@ -119,7 +121,7 @@ export function Carousel({
         <div
           className="mt-8 flex justify-center gap-1"
           role="tablist"
-          aria-label="Paginação dos projetos"
+          aria-label={t('pagination')}
         >
           {scrollSnaps.map((_, index) => {
             const isActive = index === selectedIndex
@@ -129,7 +131,7 @@ export function Carousel({
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                aria-label={`Ir para slide ${index + 1}`}
+                aria-label={t('goToSlide', { index: index + 1 })}
                 onClick={() => scrollTo(index)}
                 className="focus-visible:ring-ring group inline-flex h-6 w-6 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:outline-none"
               >

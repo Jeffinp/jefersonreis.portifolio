@@ -1,6 +1,7 @@
 'use client'
 
 import Script from 'next/script'
+import { useLocale, useTranslations } from 'next-intl'
 import { siteConfig } from '@/lib/config/site'
 
 interface SchemaOrgProps {
@@ -8,6 +9,9 @@ interface SchemaOrgProps {
 }
 
 export function SchemaOrg({ type = 'person' }: SchemaOrgProps) {
+  const t = useTranslations('meta')
+  const tSeo = useTranslations('seo')
+  const locale = useLocale()
   const siteUrl = siteConfig.url
 
   const schemas = {
@@ -16,7 +20,8 @@ export function SchemaOrg({ type = 'person' }: SchemaOrgProps) {
       '@type': 'Person',
       name: 'Jeferson Reis Almeida',
       url: siteUrl,
-      jobTitle: 'Full-Stack Developer',
+      jobTitle: tSeo('jobTitle'),
+      description: t('ogDescription'),
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Camaçari',
@@ -27,15 +32,17 @@ export function SchemaOrg({ type = 'person' }: SchemaOrgProps) {
     website: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: siteConfig.name,
-      description: siteConfig.description,
+      name: t('title'),
+      description: t('ogDescription'),
+      inLanguage: locale,
       url: siteUrl,
     },
     service: {
       '@context': 'https://schema.org',
       '@type': 'ProfessionalService',
-      name: `${siteConfig.name} - Desenvolvimento Web`,
-      description: siteConfig.description,
+      name: `${t('title')} — ${tSeo('serviceName')}`,
+      description: t('ogDescription'),
+      inLanguage: locale,
       url: siteUrl,
     },
     faq: {

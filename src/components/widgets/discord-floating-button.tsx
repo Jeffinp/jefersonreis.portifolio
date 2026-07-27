@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useTranslations } from 'next-intl'
 import { trackEvent } from '@/lib/utils/tracking'
 
 interface DiscordFloatingButtonProps {
@@ -15,6 +16,7 @@ export function DiscordFloatingButton({
   userId,
   source = 'floating_button',
 }: DiscordFloatingButtonProps) {
+  const t = useTranslations('widgets')
   const [isVisible, setIsVisible] = useState(false)
   const [ripple, setRipple] = useState(false)
 
@@ -56,7 +58,7 @@ export function DiscordFloatingButton({
           exit={{ opacity: 0, scale: 0 }}
           transition={{ duration: 0.3, delay: 0.2 }}
           whileTap={{ scale: 0.95 }}
-          aria-label="Entrar no Discord"
+          aria-label={t('discordAria')}
         >
           <svg
             className="h-7 w-7 sm:h-8 sm:w-8"

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FaWhatsapp } from 'react-icons/fa'
+import { useTranslations } from 'next-intl'
 import { trackWhatsAppClick } from '@/lib/utils/tracking'
 import { siteConfig, siteHelpers } from '@/lib/config/site'
 
@@ -14,9 +15,10 @@ interface WhatsAppFloatingButtonProps {
 
 export function WhatsAppFloatingButton({
   phone,
-  message = 'Olá! Vim pelo seu portfólio e gostaria de saber mais sobre seus serviços. 📞⚡',
+  message,
   source = 'floating_button',
 }: WhatsAppFloatingButtonProps) {
+  const t = useTranslations('widgets')
   const [isVisible, setIsVisible] = useState(false)
   const [ripple, setRipple] = useState(false)
 
@@ -37,7 +39,7 @@ export function WhatsAppFloatingButton({
     trackWhatsAppClick(source)
 
     // Abre WhatsApp
-    const encodedMessage = encodeURIComponent(message)
+    const encodedMessage = encodeURIComponent(message ?? t('whatsappMessage'))
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
   }
@@ -53,7 +55,7 @@ export function WhatsAppFloatingButton({
           exit={{ opacity: 0, scale: 0 }}
           transition={{ duration: 0.3 }}
           whileTap={{ scale: 0.95 }}
-          aria-label="Enviar mensagem no WhatsApp"
+          aria-label={t('whatsappAria')}
         >
           <FaWhatsapp className="h-7 w-7 sm:h-8 sm:w-8" aria-hidden="true" />
 

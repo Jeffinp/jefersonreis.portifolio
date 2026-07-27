@@ -10,7 +10,7 @@ import {
   FaLinkedin,
   FaInstagram,
 } from 'react-icons/fa'
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { siteConfig } from '@/lib/config/site'
 
 const socialLinks = [
@@ -53,9 +53,9 @@ const socialLinks = [
 
 export function Footer() {
   const tNav = useTranslations('navigation')
-  const locale = useLocale()
+  const t = useTranslations('footer')
+  const tSite = useTranslations('site')
   const currentYear = new Date().getFullYear()
-  const isPt = locale === 'pt'
 
   return (
     <footer className="border-border relative border-t">
@@ -71,7 +71,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-muted-foreground max-w-md text-[15px] leading-relaxed">
-              {siteConfig.description}
+              {tSite('description')}
             </p>
 
             <div className="flex flex-wrap gap-2.5 pt-1">
@@ -95,7 +95,7 @@ export function Footer() {
           {/* Quick Links */}
           <div className="space-y-4">
             <h3 className="text-foreground/95 text-sm font-semibold tracking-wide">
-              {isPt ? 'Links Rápidos' : 'Quick Links'}
+              {t('quickLinks')}
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
@@ -128,7 +128,7 @@ export function Footer() {
           {/* Social */}
           <div className="space-y-4">
             <h3 className="text-foreground/95 text-sm font-semibold tracking-wide">
-              {isPt ? 'Redes Sociais' : 'Social'}
+              {t('social')}
             </h3>
             <div className="flex flex-wrap gap-2.5">
               {socialLinks.map((link) => {
@@ -154,7 +154,7 @@ export function Footer() {
         <div className="border-border text-muted-foreground mt-10 border-t pt-6 text-center text-sm">
           <p>
             © {currentYear} {siteConfig.name}.{' '}
-            {isPt ? 'Todos os direitos reservados.' : 'All rights reserved.'}
+            {t('rights')}
           </p>
         </div>
       </div>

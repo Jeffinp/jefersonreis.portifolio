@@ -1,4 +1,4 @@
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import type { Metadata } from 'next'
 import { Header, Footer } from '@/components/layout'
 import { SchemaOrg } from '@/components/seo'
@@ -12,24 +12,25 @@ interface EmpresaPageProps {
   params: Promise<{ locale: string }>
 }
 
-export const metadata: Metadata = {
-  title: 'Jeferson Reis — Desenvolvedor Full Stack',
-  description:
-    'Desenvolvedor Full Stack com 9+ anos de experiência. Projetos em React, Next.js, TypeScript e Node.js. Base em Camaçari, BA — trabalho remoto.',
-  keywords: [
-    'portfolio desenvolvedor',
-    'full stack developer',
-    'react developer',
-    'nextjs developer',
-    'typescript developer',
-    'projetos web',
-  ],
-  openGraph: {
-    title: 'Jeferson Reis — Desenvolvedor Full Stack',
-    description:
-      'Desenvolvedor Full Stack com 9+ anos de experiência em React, Next.js e Node.js.',
-    type: 'profile',
-  },
+export async function generateMetadata({
+  params,
+}: EmpresaPageProps): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'meta' })
+
+  return {
+    // absolute: o título já é completo, não deve receber o template do root layout
+    title: { absolute: t('title') },
+    description: t('description'),
+    keywords: t('keywords')
+      .split(',')
+      .map((keyword) => keyword.trim()),
+    openGraph: {
+      title: t('title'),
+      description: t('ogDescription'),
+      type: 'profile',
+    },
+  }
 }
 
 export default async function EmpresaPage({ params }: EmpresaPageProps) {
