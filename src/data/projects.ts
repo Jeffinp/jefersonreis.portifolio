@@ -7,6 +7,164 @@ import type { Project, ProjectCategory } from '@/types'
 
 export const projects: Project[] = [
   // ==========================================
+  // EDTECH — UNIAGENDA (WEB + API + MOBILE)
+  // ==========================================
+
+  {
+    id: 'uniagenda-web',
+    slug: 'uniagenda-web',
+    title: 'UniAgenda — Plataforma Web',
+    description:
+      'Plataforma acadêmica de eventos e calendário com controle de acesso por papel (aluno, responsável, coordenador e admin) — React 19 em produção',
+    longDescription:
+      'O UniAgenda é a plataforma web que centraliza a agenda acadêmica de uma instituição de ensino: coordenadores publicam eventos por turma, alunos e responsáveis acompanham tudo em um calendário único, e a coordenação administra instituições, turmas e vínculos sem precisar de acesso ao banco.\n\nO frontend é uma SPA React 19 com react-router-dom 7 e SCSS, publicada na Vercel em agendauni.com.br. O controle de acesso é feito em duas camadas de rota: PrivateRoute (sessão válida) e RoleRoute (papel + vínculo com a turma), garantindo que um responsável só enxergue a turma em que está vinculado enquanto o coordenador vê todas.\n\nO painel administrativo cobre a operação inteira do cliente em três abas hierárquicas — instituições (com upload de logo), turmas e coordenações — mais CRUD de usuários com TanStack Table, reset de senha por token de uso único e gate global que força a troca de senha no primeiro login. Toda a comunicação passa por módulos de API por recurso, com refresh automático de sessão via cookie httpOnly e sessão deslizante de 30 dias. Fluxos críticos são cobertos por testes E2E em Playwright.',
+    category: 'web',
+    status: 'in-progress',
+    featured: true,
+    order: 1,
+    role: 'Desenvolvedor Full Stack',
+    images: [],
+    tags: [
+      { id: 'react19', label: 'React 19', color: 'bg-blue-500' },
+      { id: 'javascript', label: 'JavaScript', color: 'bg-yellow-500' },
+      { id: 'sass', label: 'SCSS', color: 'bg-pink-600' },
+      { id: 'playwright', label: 'Playwright', color: 'bg-emerald-600' },
+      { id: 'vercel', label: 'Vercel', color: 'bg-black' },
+    ],
+    technologies: [
+      'React 19',
+      'react-router-dom 7',
+      'SCSS / Sass',
+      'TanStack Table',
+      'date-fns',
+      'SweetAlert2',
+      'Playwright (E2E)',
+      'Jest + React Testing Library',
+      'Vercel',
+    ],
+    liveUrl: 'https://agendauni.com.br',
+    teamSize: 1,
+    endDate: '2026',
+    challenges: [
+      'Autorização em duas camadas no roteamento (sessão + papel + vínculo com a turma) para que responsável, aluno e coordenador vejam recortes distintos do mesmo calendário',
+      'Sessão de 30 dias com refresh deslizante transparente via cookie httpOnly, sem expor token em storage',
+      'Gate global de troca de senha obrigatória no primeiro acesso sem quebrar o fluxo de rotas privadas',
+      'Substituição completa dos mocks locais (JSON + Supabase) pela API própria em .NET sem regressão de telas',
+      'Painel admin hierárquico (instituições → turmas → coordenações) operável pelo cliente sem acesso ao banco',
+    ],
+    results: [
+      'Plataforma em produção no domínio agendauni.com.br servindo alunos, responsáveis e coordenadores',
+      'Painel administrativo completo: usuários, instituições, turmas, coordenações e reset de senha por token',
+      'Controle de acesso por papel e por vínculo de turma validado por testes E2E em Playwright',
+      'Zero dados mockados: 100% das telas consumindo a API própria',
+    ],
+  },
+
+  {
+    id: 'uniagenda-api',
+    slug: 'uniagenda-api',
+    title: 'UniAgenda — API .NET',
+    description:
+      'API REST em .NET 10 com Clean Architecture, JWT RS256 + Argon2id, audit log em JSONB e deploy pull-based em VPS',
+    longDescription:
+      'Backend que sustenta todo o ecossistema UniAgenda (web e mobile): uma API REST em C# / .NET 10 organizada em Clean Architecture (Domain → Application → Infrastructure → API), com o domínio puro, sem dependência de EF Core ou ASP.NET.\n\nA autenticação usa JWT RS256 com hash de senha em Argon2id e refresh token em cookie httpOnly, com rate limit no login e revogação de tokens na troca de senha. As regras de negócio cobrem instituições, usuários, turmas e o grafo de vínculos entre eles (aluno, responsável, coordenador, aluno-responsável), com permissões avaliadas por turma. Eventos têm relação M:N com turmas, estados individuais por usuário (visto no calendário, destaque visto, lembrar depois) e regras de visibilidade filtradas pelo papel de quem consulta.\n\nO painel administrativo é servido por endpoints /admin/* protegidos por policy, com audit log automático gravado em JSONB por um SaveChangesInterceptor do EF Core — nenhuma escrita escapa da auditoria. A persistência é PostgreSQL 16, com migrations aplicadas no startup.\n\nA infraestrutura roda em VPS Ubuntu com hardening (UFW, fail2ban, SSH sem root, unattended-upgrades), Nginx como reverse proxy e TLS Let’s Encrypt renovado automaticamente. O deploy é pull-based: GitHub Actions publica a imagem no GHCR e o Watchtower atualiza o container na VPS, sem expor credenciais de servidor no CI. A suíte tem testes unitários e de integração com Testcontainers subindo Postgres real.',
+    category: 'system',
+    status: 'in-progress',
+    featured: true,
+    order: 2,
+    role: 'Arquiteto e Desenvolvedor Backend',
+    images: [],
+    tags: [
+      { id: 'dotnet', label: '.NET 10', color: 'bg-violet-700' },
+      { id: 'csharp', label: 'C#', color: 'bg-purple-700' },
+      { id: 'postgresql', label: 'PostgreSQL 16', color: 'bg-blue-700' },
+      { id: 'docker', label: 'Docker', color: 'bg-cyan-700' },
+      {
+        id: 'clean-arch',
+        label: 'Clean Architecture',
+        color: 'bg-emerald-600',
+      },
+    ],
+    technologies: [
+      'C# / .NET 10',
+      'Entity Framework Core 10',
+      'PostgreSQL 16',
+      'JWT RS256 + Argon2id',
+      'Docker + Compose',
+      'Nginx + Let’s Encrypt',
+      'GitHub Actions + GHCR + Watchtower',
+      'Testcontainers',
+      'ClosedXML',
+    ],
+    teamSize: 1,
+    endDate: '2026',
+    challenges: [
+      'Modelar o grafo de vínculos (aluno, responsável, coordenador, aluno-responsável) com permissões avaliadas por turma sem espalhar regra de acesso pelos controllers',
+      'Autenticação com JWT RS256 + Argon2id e refresh token httpOnly resistente a diferenças entre dev (http) e produção (https)',
+      'Audit log automático e à prova de esquecimento, via SaveChangesInterceptor do EF Core gravando o diff em JSONB',
+      'Eventos M:N com turmas mantendo estados individuais por usuário e visibilidade filtrada por papel',
+      'Deploy pull-based com Watchtower para atualizar a VPS sem entregar credenciais de servidor ao CI',
+      'Importação de turmas e usuários por planilha Excel (ClosedXML) com validação antes da persistência',
+    ],
+    results: [
+      'API em produção em api.agendauni.com.br atendendo o app web e o mobile',
+      'Clean Architecture com domínio puro e mais de 145 testes unitários, além de integração com Testcontainers',
+      'Auditoria completa de escritas em JSONB, sem depender de disciplina do desenvolvedor',
+      'Pipeline CI/CD automatizado: GitHub Actions → GHCR → Watchtower, com TLS renovado automaticamente',
+      'Infraestrutura endurecida (UFW, fail2ban, SSH sem root, swap, rotação de logs) documentada por ADRs',
+    ],
+  },
+
+  {
+    id: 'uniagenda-mobile',
+    slug: 'uniagenda-mobile',
+    title: 'UniAgenda — App Mobile',
+    description:
+      'App iOS e Android em Expo SDK 57 com as 19 telas da plataforma, JWT em secure storage e push FCM com deep link',
+    longDescription:
+      'Aplicativo mobile do UniAgenda para iOS e Android, construído em Expo SDK 57 com React Native 0.86, React 19 e TypeScript, usando expo-router com grupos de rota que espelham os mesmos guards de papel do web.\n\nO app porta as 19 telas da plataforma — incluindo o painel administrativo — adaptando a interação para mobile: o que no web é tabela vira lista de cards em FlatList. A camada de API é compartilhada em espírito com o frontend web (mesmos contratos, mesmo fluxo de refresh de JWT), e a identidade visual do web foi transposta de SCSS para StyleSheet.\n\nA segurança de sessão segue uma regra rígida: o token JWT vive apenas em expo-secure-store (keychain/keystore), nunca em AsyncStorage — este fica restrito a cache de leitura não sensível com carimbo de data. As notificações push usam @react-native-firebase/messaging com token FCM real nas duas plataformas, registrado no backend, e cada notificação carrega deep link que abre direto o evento correspondente. A distribuição é feita por EAS Build/Submit, com development build própria (push no Android não funciona no Expo Go desde o SDK 53).',
+    category: 'mobile',
+    status: 'in-progress',
+    featured: true,
+    order: 3,
+    role: 'Desenvolvedor Mobile',
+    images: [],
+    tags: [
+      { id: 'react-native', label: 'React Native', color: 'bg-blue-500' },
+      { id: 'expo', label: 'Expo SDK 57', color: 'bg-gray-800' },
+      { id: 'typescript', label: 'TypeScript', color: 'bg-blue-600' },
+      { id: 'firebase', label: 'FCM Push', color: 'bg-yellow-500' },
+      { id: 'eas', label: 'EAS Build', color: 'bg-indigo-600' },
+    ],
+    technologies: [
+      'Expo SDK 57',
+      'React Native 0.86',
+      'React 19',
+      'TypeScript',
+      'expo-router',
+      'expo-secure-store',
+      '@react-native-firebase/messaging',
+      'EAS Build / Submit',
+      'Jest + Testing Library',
+    ],
+    teamSize: 1,
+    endDate: '2026',
+    challenges: [
+      'Portar 19 telas do web para mobile preservando os guards de papel, trocando tabelas por listas de cards sem perder densidade de informação',
+      'Guardar o JWT exclusivamente em expo-secure-store (keychain/keystore) e restringir AsyncStorage a cache de leitura não sensível',
+      'Push FCM com token real nas duas plataformas, exigindo development build própria (Expo Go não recebe push no Android desde o SDK 53)',
+      'Deep link a partir da notificação abrindo direto o evento correspondente dentro do grupo de rota certo',
+      'Manter a identidade visual do web ao migrar de SCSS para StyleSheet',
+    ],
+    results: [
+      'App único para iOS e Android cobrindo todas as telas da plataforma, incluindo o admin',
+      'Sessão segura com JWT em secure storage e refresh automático compartilhando os contratos da API',
+      'Push notifications com deep link entregues via Firebase Cloud Messaging nas duas plataformas',
+      'Distribuição automatizada por EAS Build/Submit com perfis de development, preview e produção',
+    ],
+  },
+
+  // ==========================================
   // CLIENT PRODUCT — NFC
   // ==========================================
 
@@ -21,7 +179,7 @@ export const projects: Project[] = [
     category: 'mobile',
     status: 'completed',
     featured: true,
-    order: 14,
+    order: 17,
     client: 'Marcelo Guimarães',
     role: 'Arquiteto e Desenvolvedor Full Stack',
     thumbnail: {
@@ -86,7 +244,7 @@ export const projects: Project[] = [
     category: 'web',
     status: 'completed',
     featured: true,
-    order: 17,
+    order: 20,
     images: [],
     tags: [
       { id: 'php', label: 'PHP', color: 'bg-indigo-600' },
@@ -127,7 +285,7 @@ export const projects: Project[] = [
     category: 'web',
     status: 'in-progress',
     featured: true,
-    order: 12,
+    order: 15,
     thumbnail: {
       url: '/assets/images/projects/web/project-assistente-vendas-ia/main.avif',
       alt: 'Assistente de Vendas com IA',
@@ -182,7 +340,7 @@ export const projects: Project[] = [
     category: 'web',
     status: 'in-progress',
     featured: true,
-    order: 13,
+    order: 16,
     thumbnail: {
       url: '/assets/images/projects/web/project-gestao-juridica/main.avif',
       alt: 'Juristask',
@@ -231,7 +389,7 @@ export const projects: Project[] = [
     category: 'web',
     status: 'completed',
     featured: true,
-    order: 16,
+    order: 19,
     thumbnail: {
       url: '/assets/images/projects/web/project-flyserv/main.avif',
       alt: 'FlyServ Drones',
@@ -274,7 +432,7 @@ export const projects: Project[] = [
     category: 'web',
     status: 'completed',
     featured: true,
-    order: 18,
+    order: 21,
     thumbnail: {
       url: '/assets/images/projects/web/project-lexcheck/main.avif',
       alt: 'LexCheck',
@@ -546,7 +704,7 @@ export const projects: Project[] = [
     category: 'mobile',
     status: 'in-progress',
     featured: true,
-    order: 19,
+    order: 22,
     thumbnail: {
       url: '/assets/images/projects/mobile/project-stashy/main.avif',
       alt: 'Stashy',
@@ -592,7 +750,7 @@ export const projects: Project[] = [
     category: 'mobile',
     status: 'completed',
     featured: true,
-    order: 20,
+    order: 23,
     thumbnail: {
       url: '/assets/images/projects/mobile/project-leve-saude-mobile/main.avif',
       alt: 'Leve Saúde Mobile',
@@ -641,7 +799,7 @@ export const projects: Project[] = [
     category: 'web',
     status: 'completed',
     featured: true,
-    order: 4,
+    order: 7,
     role: 'Arquiteto e Desenvolvedor Full Stack',
     thumbnail: {
       url: '/assets/images/projects/web/project-orka/main.avif',
@@ -718,7 +876,7 @@ export const projects: Project[] = [
     category: 'mobile',
     status: 'in-progress',
     featured: true,
-    order: 1,
+    order: 4,
     role: 'CTO & Co-Founder',
     client: 'CareMatch',
     liveUrl: 'https://www.carematch.com.br/',
@@ -815,7 +973,7 @@ export const projects: Project[] = [
     category: 'web',
     status: 'completed',
     featured: true,
-    order: 2,
+    order: 5,
     role: 'CTO & Co-Founder',
     client: 'CareMatch',
     liveUrl: 'https://www.carematch.com.br/',
@@ -877,7 +1035,7 @@ export const projects: Project[] = [
     category: 'web',
     status: 'in-progress',
     featured: true,
-    order: 11,
+    order: 14,
     role: 'CTO & Co-Founder',
     client: 'CareMatch',
     images: [],
@@ -930,7 +1088,7 @@ export const projects: Project[] = [
     category: 'web',
     status: 'completed',
     featured: true,
-    order: 15,
+    order: 18,
     client: 'Ágata Martins',
     role: 'Desenvolvedor Full Stack e Designer',
     images: [],
@@ -983,7 +1141,7 @@ export const projects: Project[] = [
     category: 'web',
     status: 'in-progress',
     featured: true,
-    order: 7,
+    order: 10,
     role: 'Arquiteto e Desenvolvedor Full Stack',
     images: [],
     tags: [
@@ -1042,7 +1200,7 @@ export const projects: Project[] = [
     category: 'system',
     status: 'completed',
     featured: true,
-    order: 5,
+    order: 8,
     role: 'Criador e Engenheiro de Sistemas',
     images: [],
     tags: [
@@ -1096,7 +1254,7 @@ export const projects: Project[] = [
     category: 'system',
     status: 'completed',
     featured: true,
-    order: 3,
+    order: 6,
     role: 'Criador e Engenheiro de Sistemas',
     thumbnail: {
       url: '/assets/images/projects/system/project-osjeff/desktop.png',
@@ -1164,7 +1322,7 @@ export const projects: Project[] = [
     category: 'web',
     status: 'in-progress',
     featured: true,
-    order: 6,
+    order: 9,
     role: 'Arquiteto e Desenvolvedor Full Stack',
     images: [],
     tags: [
@@ -1219,7 +1377,7 @@ export const projects: Project[] = [
     category: 'web',
     status: 'in-progress',
     featured: true,
-    order: 9,
+    order: 12,
     role: 'Arquiteto e Desenvolvedor',
     images: [],
     tags: [
@@ -1269,7 +1427,7 @@ export const projects: Project[] = [
     category: 'web',
     status: 'in-progress',
     featured: true,
-    order: 10,
+    order: 13,
     role: 'Desenvolvedor Full Stack',
     images: [],
     tags: [
@@ -1321,7 +1479,7 @@ export const projects: Project[] = [
     category: 'web',
     status: 'completed',
     featured: true,
-    order: 8,
+    order: 11,
     role: 'Arquiteto e Desenvolvedor de Automação',
     images: [],
     tags: [

@@ -44,7 +44,9 @@
   "skills": {
     "subtitle": "Stack",
     "title": "Tools I use daily",
-    "description": "Technologies in my everyday workflow"
+    "description": "Technologies in my everyday workflow",
+    "focusLabel": "current stack",
+    "focusLegend": "Highlighted: the stack I actively work with today. The rest I've shipped with before and still keep in my toolbox."
   },
   "projects": {
     "subtitle": "Work",
@@ -53,7 +55,23 @@
     "all": "All",
     "empty": "No projects in this category.",
     "featured": "Featured",
-    "noImage": "No image available"
+    "noImage": "No image available",
+    "modal": {
+      "technologies": "Technologies",
+      "about": "About the project",
+      "challenges": "Technical challenges",
+      "results": "Results",
+      "viewDemo": "View demo",
+      "viewCode": "View code",
+      "solo": "Solo",
+      "teamSize": "{count} people",
+      "present": "present"
+    },
+    "gallery": {
+      "imageAlt": "{title} — image {index}",
+      "previousImage": "Previous image",
+      "nextImage": "Next image"
+    }
   },
   "testimonials": {
     "subtitle": "Testimonials",

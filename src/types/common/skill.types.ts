@@ -22,6 +22,8 @@ export interface Skill {
   color?: string
   description?: string
   yearsOfExperience?: number
+  /** Stack em uso ativo hoje — destacada visualmente e ordenada primeiro. */
+  focus?: boolean
 }
 
 export interface SkillGroup {

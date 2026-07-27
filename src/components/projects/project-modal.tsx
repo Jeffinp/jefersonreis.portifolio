@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useLocale, useTranslations } from 'next-intl'
 import { X, ExternalLink, Zap, Trophy, Calendar, Users } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
+import { useLocalizedProject } from '@/hooks'
 import type { Project } from '@/types'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -18,10 +20,14 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({
-  project,
+  project: rawProject,
   onClose,
   triggerRef,
 }: ProjectModalProps) {
+  const project = useLocalizedProject(rawProject)
+  const t = useTranslations('projects')
+  const tc = useTranslations('common')
+  const locale = useLocale()
   const [mounted, setMounted] = useState(false)
   const closeBtnRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
@@ -149,7 +155,7 @@ export function ProjectModal({
                 ref={closeBtnRef}
                 type="button"
                 onClick={onClose}
-                aria-label="Fechar modal"
+                aria-label={tc('close')}
                 className="text-muted-foreground hover:text-foreground hover:bg-accent focus-visible:ring-ring absolute top-4 right-4 z-10 rounded-full p-1.5 transition-colors focus:outline-none focus-visible:ring-2"
               >
                 <X className="h-5 w-5" />
@@ -193,7 +199,7 @@ export function ProjectModal({
                                   ? new Date(
                                       Number(y),
                                       Number(m) - 1
-                                    ).toLocaleDateString('pt-BR', {
+                                    ).toLocaleDateString(locale, {
                                       month: 'short',
                                       year: 'numeric',
                                     })
@@ -202,15 +208,17 @@ export function ProjectModal({
                               .join(' → ')}
                             {project.status === 'in-progress' &&
                               !project.endDate &&
-                              ' → presente'}
+                              ` → ${t('modal.present')}`}
                           </span>
                         )}
                         {project.teamSize && (
                           <span className="flex items-center gap-1">
                             <Users className="h-3.5 w-3.5" />
                             {project.teamSize === 1
-                              ? 'Solo'
-                              : `${project.teamSize} pessoas`}
+                              ? t('modal.solo')
+                              : t('modal.teamSize', {
+                                  count: project.teamSize,
+                                })}
                           </span>
                         )}
                       </div>
@@ -221,7 +229,7 @@ export function ProjectModal({
                   {project.technologies?.length > 0 && (
                     <div>
                       <p className="text-muted-foreground mb-2 text-xs font-semibold tracking-wider uppercase">
-                        Tecnologias
+                        {t('modal.technologies')}
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {project.technologies.map((tech) => (
@@ -237,7 +245,7 @@ export function ProjectModal({
                   {description && (
                     <div>
                       <p className="text-muted-foreground mb-2 text-xs font-semibold tracking-wider uppercase">
-                        Sobre o Projeto
+                        {t('modal.about')}
                       </p>
                       <ExpandableDescription text={description} maxLines={4} />
                     </div>
@@ -248,7 +256,7 @@ export function ProjectModal({
                     <div>
                       <p className="text-muted-foreground mb-3 flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase">
                         <Zap className="h-3.5 w-3.5" />
-                        Desafios Técnicos
+                        {t('modal.challenges')}
                       </p>
                       <ul className="space-y-2">
                         {project.challenges.map((item, i) => (
@@ -271,7 +279,7 @@ export function ProjectModal({
                     <div>
                       <p className="text-muted-foreground mb-3 flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase">
                         <Trophy className="h-3.5 w-3.5" />
-                        Resultados
+                        {t('modal.results')}
                       </p>
                       <ul className="space-y-2">
                         {project.results.map((item, i) => (
@@ -300,7 +308,7 @@ export function ProjectModal({
                             rel="noopener noreferrer"
                           >
                             <ExternalLink className="mr-2 h-4 w-4" />
-                            Ver Demo
+                            {t('modal.viewDemo')}
                           </a>
                         </Button>
                       )}
@@ -312,7 +320,7 @@ export function ProjectModal({
                             rel="noopener noreferrer"
                           >
                             <FaGithub className="mr-2 h-4 w-4" />
-                            Ver Código
+                            {t('modal.viewCode')}
                           </a>
                         </Button>
                       )}

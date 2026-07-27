@@ -25,9 +25,17 @@ export default getRequestConfig(async ({ requestLocale }) => {
       ? (await import('@/data/locales/pt/hero.json')).default
       : (await import('@/data/locales/en/hero.json')).default
 
+  // Conteúdo dos projetos: pt vive inline em `@/data/projects.ts` (fonte de
+  // verdade); en entra como override por slug para evitar duplicar o texto.
+  const projectsContent =
+    locale === 'pt'
+      ? {}
+      : (await import('@/data/locales/en/projects-content.json')).default
+
   const messages = {
     ...common,
     hero,
+    projectsContent,
   }
 
   return {

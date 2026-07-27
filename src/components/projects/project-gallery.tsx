@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { ProjectImage } from '@/types'
@@ -12,6 +13,7 @@ interface ProjectGalleryProps {
 }
 
 export function ProjectGallery({ images, title }: ProjectGalleryProps) {
+  const t = useTranslations('projects')
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true })
   const [selectedIndex, setSelectedIndex] = useState(0)
 
@@ -50,7 +52,10 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
             >
               <Image
                 src={image.url}
-                alt={image.alt || `${title} — imagem ${index + 1}`}
+                alt={
+                  image.alt ||
+                  t('gallery.imageAlt', { title, index: index + 1 })
+                }
                 fill
                 className="object-contain p-2"
                 sizes="(max-width: 768px) 100vw, 768px"
@@ -67,7 +72,7 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
             type="button"
             onClick={scrollPrev}
             className="absolute top-1/2 left-3 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white backdrop-blur-sm transition-colors hover:bg-black/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            aria-label="Imagem anterior"
+            aria-label={t('gallery.previousImage')}
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -76,7 +81,7 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
             type="button"
             onClick={scrollNext}
             className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white backdrop-blur-sm transition-colors hover:bg-black/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            aria-label="Próxima imagem"
+            aria-label={t('gallery.nextImage')}
           >
             <ChevronRight className="h-5 w-5" />
           </button>

@@ -1,0 +1,433 @@
+{
+  "uniagenda-web": {
+    "title": "UniAgenda — Web Platform",
+    "description": "Academic events and calendar platform with role-based access control (student, guardian, coordinator and admin) — React 19 running in production",
+    "longDescription": "UniAgenda is the web platform that centralizes the academic calendar of an educational institution: coordinators publish events per class, students and guardians follow everything in a single calendar, and the coordination team manages institutions, classes and relationships without ever touching the database.\n\nThe frontend is a React 19 SPA with react-router-dom 7 and SCSS, deployed to Vercel at agendauni.com.br. Access control runs on two routing layers: PrivateRoute (valid session) and RoleRoute (role + class relationship), so a guardian only sees the class they are linked to while a coordinator sees them all.\n\nThe admin panel covers the client's entire operation across three hierarchical tabs — institutions (with logo upload), classes and coordinations — plus user CRUD with TanStack Table, single-use token password reset and a global gate that forces a password change on first login. Every request goes through per-resource API modules, with automatic session refresh via httpOnly cookie and a 30-day sliding session. Critical flows are covered by Playwright E2E tests.",
+    "role": "Full Stack Developer",
+    "challenges": [
+      "Two-layer route authorization (session + role + class relationship) so guardians, students and coordinators each see a different slice of the same calendar",
+      "30-day session with transparent sliding refresh over an httpOnly cookie, never exposing the token to storage",
+      "Global mandatory password-change gate on first access without breaking the private route flow",
+      "Full replacement of local mocks (JSON + Supabase) with the in-house .NET API without screen regressions",
+      "Hierarchical admin panel (institutions → classes → coordinations) operable by the client without database access"
+    ],
+    "results": [
+      "Platform live at agendauni.com.br serving students, guardians and coordinators",
+      "Complete admin panel: users, institutions, classes, coordinations and token-based password reset",
+      "Role- and class-scoped access control validated by Playwright E2E tests",
+      "Zero mocked data: 100% of the screens consuming the in-house API"
+    ]
+  },
+  "uniagenda-api": {
+    "title": "UniAgenda — .NET API",
+    "description": "REST API in .NET 10 with Clean Architecture, JWT RS256 + Argon2id, JSONB audit log and pull-based VPS deployment",
+    "longDescription": "The backend behind the whole UniAgenda ecosystem (web and mobile): a REST API in C# / .NET 10 organized in Clean Architecture (Domain → Application → Infrastructure → API), with a pure domain layer that has no dependency on EF Core or ASP.NET.\n\nAuthentication uses JWT RS256 with Argon2id password hashing and a refresh token in an httpOnly cookie, plus login rate limiting and token revocation on password change. Business rules cover institutions, users, classes and the relationship graph between them (student, guardian, coordinator, student-guardian), with permissions evaluated per class. Events have an M:N relation to classes, per-user individual states (seen in calendar, highlight seen, remind me later) and visibility rules filtered by the caller's role.\n\nThe admin panel is served by policy-protected /admin/* endpoints, with an automatic audit log written to JSONB by an EF Core SaveChangesInterceptor — no write escapes auditing. Persistence is PostgreSQL 16, with migrations applied at startup.\n\nInfrastructure runs on a hardened Ubuntu VPS (UFW, fail2ban, no root SSH, unattended-upgrades), Nginx as reverse proxy and auto-renewed Let's Encrypt TLS. Deployment is pull-based: GitHub Actions publishes the image to GHCR and Watchtower updates the container on the VPS, so server credentials never reach CI. The test suite covers unit tests plus integration tests with Testcontainers spinning up a real Postgres.",
+    "role": "Backend Architect and Developer",
+    "challenges": [
+      "Modeling the relationship graph (student, guardian, coordinator, student-guardian) with per-class permissions without scattering access rules across controllers",
+      "JWT RS256 + Argon2id authentication with an httpOnly refresh token resilient to the differences between dev (http) and production (https)",
+      "Automatic, impossible-to-forget audit logging through an EF Core SaveChangesInterceptor writing the diff to JSONB",
+      "M:N events and classes while keeping per-user individual states and role-filtered visibility",
+      "Pull-based deployment with Watchtower so the VPS updates itself without handing server credentials to CI",
+      "Class and user import from Excel spreadsheets (ClosedXML) with validation before persistence"
+    ],
+    "results": [
+      "API live at api.agendauni.com.br serving both the web app and the mobile app",
+      "Clean Architecture with a pure domain and 145+ unit tests, plus integration tests with Testcontainers",
+      "Complete write auditing in JSONB, without relying on developer discipline",
+      "Automated CI/CD pipeline: GitHub Actions → GHCR → Watchtower, with auto-renewed TLS",
+      "Hardened infrastructure (UFW, fail2ban, no root SSH, swap, log rotation) documented through ADRs"
+    ]
+  },
+  "uniagenda-mobile": {
+    "title": "UniAgenda — Mobile App",
+    "description": "iOS and Android app on Expo SDK 57 with all 19 platform screens, JWT in secure storage and FCM push with deep links",
+    "longDescription": "The UniAgenda mobile app for iOS and Android, built with Expo SDK 57, React Native 0.86, React 19 and TypeScript, using expo-router with route groups that mirror the same role guards as the web app.\n\nThe app ports all 19 platform screens — including the admin panel — adapting the interaction for mobile: what is a table on the web becomes a card list in a FlatList. The API layer shares the web frontend's contracts and JWT refresh flow, and the web visual identity was carried over from SCSS to StyleSheet.\n\nSession security follows a strict rule: the JWT lives only in expo-secure-store (keychain/keystore), never in AsyncStorage — which is restricted to non-sensitive, timestamped read cache. Push notifications use @react-native-firebase/messaging with a real FCM token on both platforms, registered on the backend, and every notification carries a deep link that opens the corresponding event directly. Distribution runs through EAS Build/Submit with a custom development build (Android push has not worked in Expo Go since SDK 53).",
+    "role": "Mobile Developer",
+    "challenges": [
+      "Porting 19 web screens to mobile while preserving the role guards, swapping tables for card lists without losing information density",
+      "Storing the JWT exclusively in expo-secure-store (keychain/keystore) and restricting AsyncStorage to non-sensitive read cache",
+      "FCM push with real tokens on both platforms, which requires a custom development build (Expo Go has not received Android push since SDK 53)",
+      "Deep links from notifications opening the corresponding event inside the correct route group",
+      "Keeping the web visual identity while migrating from SCSS to StyleSheet"
+    ],
+    "results": [
+      "A single app for iOS and Android covering every platform screen, including the admin area",
+      "Secure session with the JWT in secure storage and automatic refresh sharing the API contracts",
+      "Push notifications with deep links delivered through Firebase Cloud Messaging on both platforms",
+      "Automated distribution via EAS Build/Submit with development, preview and production profiles"
+    ]
+  },
+  "tag-social-nfc": {
+    "title": "Tag Social NFC",
+    "description": "Complete ecosystem for writing and managing NFC tags with social profiles — Flutter app, NestJS API and Next.js admin panel",
+    "longDescription": "SaaS product built for the client Marcelo Guimarães, made of three integrated layers: a cross-platform mobile app (Flutter) that lets users configure their social links and write them to physical NFC tags by tap; a serverless backend API (NestJS + Firebase Functions) responsible for business rules, tag activation and metrics; and a web admin panel (Next.js + Tailwind + Recharts) for user management, control of issued codes/tags and statistics.\n\nThe solution uses NDEF, the universal NFC standard, so any Android or iOS smartphone can read the data without installing an extra app. The Codes module ensures only paying customers can activate their tags, making the system ready to be sold commercially.",
+    "role": "Full Stack Architect and Developer",
+    "challenges": [
+      "Cross-platform NFC compatibility: reliable Android and iOS support with custom patching of nfc_manager for blank/empty tags",
+      "Serverless architecture with Firebase Functions — scalability without server management",
+      "Code-based activation model: guaranteeing only paying customers activate their tags through the API's CodesModule",
+      "Real-time sync between mobile app, API and admin panel using Firestore as the single source of truth"
+    ],
+    "results": [
+      "Flutter app compiled for Android and iOS from a single codebase",
+      "Serverless NestJS API with Auth, Users, Codes and Stats modules",
+      "Web admin panel with interactive charts (Recharts) and full tag management",
+      "Product ready for commercial release with code-based activation control"
+    ]
+  },
+  "rezerve-barber": {
+    "title": "Rezerve Barber",
+    "description": "Complete omnichannel booking system for barbershops over WhatsApp",
+    "longDescription": "Omnichannel booking system that reshaped barbershop management, integrating WhatsApp, payments and full financial management.",
+    "challenges": [
+      "Omnichannel WhatsApp integration with conversational flows",
+      "Transactional booking system with validations",
+      "Financial management with wallet, commissions and withdrawals"
+    ],
+    "results": [
+      "REST APIs with validations and transactions for bookings",
+      "n8n workflows (Dynamic, Optimized and Enterprise)",
+      "Complete database covering schedule, financial wallet and plans"
+    ]
+  },
+  "assistente-vendas-ia": {
+    "title": "AI Sales Assistant",
+    "description": "CRM with conversational AI over WhatsApp for a freight company",
+    "longDescription": "Complete CRM system with WhatsApp integration and conversational AI (GPT-4.1) for 24/7 support, lead qualification and automated quotes.",
+    "challenges": [
+      "Async backend with FastAPI and SQLAlchemy 2.0",
+      "WhatsApp integration through Z-API",
+      "Conversational AI with GPT-4.1 for automated support",
+      "Real-time dashboard with metrics and analytics"
+    ],
+    "results": [
+      "Complete CRM system with WhatsApp and AI integration",
+      "24/7 support automation with lead qualification",
+      "Smart processing of freight quotes",
+      "Scalable and secure system running in the cloud"
+    ]
+  },
+  "itamir-gestao-juridica": {
+    "title": "Juristask",
+    "description": "Multi-tenant SaaS platform for legal practice management",
+    "longDescription": "Complete SaaS platform for law firm management with multi-tenant architecture and modules for cases, finance, documents and integrations.",
+    "challenges": [
+      "Multi-tenant architecture with full isolation between clients",
+      "Robust backend with 40+ REST endpoints and RBAC",
+      "Database with 25+ tables and Alembic migrations",
+      "Frontend with 60+ reusable components"
+    ],
+    "results": [
+      "Production-ready, highly customizable SaaS system",
+      "Full data isolation between clients",
+      "Modern, intuitive and responsive interface",
+      "Automation of legal and financial tasks"
+    ]
+  },
+  "flyserv-drones": {
+    "title": "FlyServ Drones",
+    "description": "Corporate website for a drone services company",
+    "longDescription": "Professional website for a drone services company, showcasing portfolio, services and case studies with modern design and animations."
+  },
+  "lexcheck": {
+    "title": "LexCheck",
+    "description": "Platform for analyzing and verifying legal citations",
+    "longDescription": "System for automated verification of legal citations in legal documents, with LexML integration and professional report generation.",
+    "challenges": [
+      "Detection and normalization of legal citations",
+      "LexML integration",
+      "Executive report generation (PDF and Excel)"
+    ],
+    "results": [
+      "Significant reduction in document review time",
+      "Professional reports with full traceability",
+      "100% local execution (LGPD compliant)"
+    ]
+  },
+  "portfolio": {
+    "title": "Personal Portfolio",
+    "description": "Personal portfolio built with Next.js 16.1, React 19.2, TypeScript 5 and a modern component architecture",
+    "longDescription": "Modern portfolio built on a current stack: Next.js 16.1.6 (App Router), React 19.2, TypeScript 5 and Tailwind CSS v4. The project uses next-intl for internationalization (PT/EN), Radix UI for accessible primitives, Framer Motion for animation, Embla Carousel for interactive components, validation with React Hook Form + Zod and style organization with tailwind-merge and class-variance-authority."
+  },
+  "ricardodias": {
+    "title": "Ricardo Dias",
+    "description": "Website for an arts teacher"
+  },
+  "leve-saude-web": {
+    "title": "Leve Saúde Web",
+    "description": "Corporate website for a healthcare company"
+  },
+  "meushop": {
+    "title": "MeuShop",
+    "description": "E-commerce platform"
+  },
+  "organizadorweb": {
+    "title": "TaskFlow",
+    "description": "Task management system"
+  },
+  "sistema-solar-3d": {
+    "title": "AstroVerse",
+    "description": "Interactive 3D solar system built with Three.js"
+  },
+  "menu-interativo": {
+    "title": "DynamicMenu",
+    "description": "Interactive digital menu system"
+  },
+  "chatbot": {
+    "title": "SmartChat",
+    "description": "Smart chatbot for customer support"
+  },
+  "jogo-plataforma": {
+    "title": "PixelJump",
+    "description": "2D web platformer game"
+  },
+  "stashy": {
+    "title": "Stashy",
+    "description": "Personal finance management super app",
+    "longDescription": "Personal finance app with a NestJS backend, PostgreSQL and a React Native frontend. Includes dashboard, expense management and a roadmap for AI and Open Banking.",
+    "challenges": [
+      "Scalable monorepo architecture",
+      "Secure authentication with JWT and biometrics",
+      "Financial dashboard with interactive visualizations",
+      "Supabase integration"
+    ],
+    "results": [
+      "Complete NestJS backend with authentication and CRUD",
+      "Mobile app with login, sign-up and dashboard",
+      "Modular and scalable architecture",
+      "Modern design system with light/dark theme"
+    ]
+  },
+  "leve-saude-mobile": {
+    "title": "Leve Saúde Mobile",
+    "description": "Mobile app for health management",
+    "longDescription": "Mobile app built with React Native for managing health information, with intuitive navigation and modern design.",
+    "challenges": [
+      "Intuitive navigation between screens",
+      "Local data persistence",
+      "Responsive design across multiple devices"
+    ],
+    "results": [
+      "Working app with smooth navigation",
+      "Modern and intuitive interface",
+      "Optimized performance"
+    ]
+  },
+  "orka-iot": {
+    "title": "Orka — IoT SaaS Platform",
+    "description": "Global SaaS platform for real-time IoT sensor monitoring and control — Go, Angular 21 and TimescaleDB",
+    "longDescription": "Orka is a high-performance SaaS platform for controlling and monitoring IoT hardware. It ingests millions of real-time telemetry points (pH, temperature, ORP) over MQTT and lets users send calibration commands and change sensor parameters remotely from anywhere in the world. It actively serves Brazil, the United States and Spanish-speaking countries, with a multi-tenant architecture that fully isolates data per company.\n\nThe Go backend implements synchronous execution over MQTT with correlated channels (req_id + timeout), the Unit of Work pattern on top of GORM for atomic transactions, sentinel errors carrying domain, code and automatic translation, and TimescaleDB hypertables for on-the-fly compression and aggregation of time series.\n\nThe Angular 21 frontend uses the Slice/Updater/Store pattern with Signals for fine-grained reactivity, Feature-Sliced Design, a reusable withRequestStatus() and Silent Refresh with HttpOnly cookies for resilient sessions.",
+    "role": "Full Stack Architect and Developer",
+    "challenges": [
+      "Synchronous execution over MQTT: correlating req_id + Go channels to await a response from physical hardware with timeouts via context.Context",
+      "Massive time-series processing: TimescaleDB hypertables with automatic compression and time_bucket for on-the-fly reporting",
+      "Global multi-tenancy: strict isolation per company_id and RBAC (Operator / Manager / Administrator) for customer data in BR, US and Spanish-speaking countries",
+      "Frontend session resilience: Silent Refresh with in-memory tokens and refresh_token in an HttpOnly cookie, avoiding drops on critical screens"
+    ],
+    "results": [
+      "Go backend with a Handler → Service → Repository architecture and the Unit of Work pattern for automatic atomic transactions",
+      "Sentinel errors carrying domain, code and automatic translation — a consistent API for global frontends",
+      "Slice/Updater/Store pattern with Angular Signals: surgical DOM updates without traditional NgRx boilerplate",
+      "Multi-tenant, timezone-aware system in production serving Brazil, the US and Latin America"
+    ]
+  },
+  "carematch": {
+    "title": "CareMatch — Health-Tech Platform",
+    "description": "Home care platform connecting patients to professionals — .NET 10 backend, Expo/React Native app, Rust realtime gateway, PostGIS and PIX (Asaas)",
+    "longDescription": "As CTO and co-founder, I design the architecture and lead engineering at CareMatch — a platform that connects patients to caregivers, nursing technicians and nurses for home care, with every professional verified (identity, background check and professional council registration) before taking a shift.\n\nBackend (.NET 10 / ASP.NET Core): Clean Architecture in C# with Entity Framework Core 10 on PostgreSQL 18 + PostGIS 3.6. MediatR for the use-case pipeline, FluentValidation and JWT authentication (short-lived access + refresh) with Argon2id and a Redis blacklist. Domains for bookings/shifts (12h–48h), multi-factor dynamic pricing, payments, chat, moderation, compliance and auditing.\n\nRust realtime gateway: chat and presence run on a dedicated Rust microservice (axum/tokio) that handles only the WebSocket transport (JWT validation, in-memory groups and Redis fan-out), while .NET keeps persistence, moderation and ACLs. The bridge is made of Redis channels (.NET publishes to rt:{group}, the gateway delivers to the group), drastically cutting RAM per connection and eliminating GC pauses under peak load.\n\nMobile app (Expo SDK 56 / React Native 0.85 / React 19): Expo Router with typed routes, Zustand with selective persistence, tokens only in expo-secure-store, PIX payment via QR Code and real-time chat. It covers onboarding with 2FA and KYC, geospatial professional search, shift booking with price preview, the professional dashboard and two-way reviews.\n\nIntegrations: Asaas (PIX charges, commission split and DICT), Didit (KYC), InfoSimples (background checks + council registration verification), Twilio Verify (OTP), Evolution API (self-hosted WhatsApp), Expo Push and SendGrid. Observability with Prometheus and Sentry, dockerized deployment on a VPS.",
+    "role": "CTO & Co-Founder",
+    "challenges": [
+      "Migrating the backend from NestJS to Clean Architecture in .NET 10, preserving PostgreSQL/PostGIS and the integration ecosystem with strong test coverage (xUnit + Testcontainers)",
+      "A dedicated Rust realtime gateway (axum/tokio) as a strangler fig: isolated WebSocket transport with Redis fan-out, cutting RAM per connection and eliminating GC pauses under peak load on a single VPS",
+      "Multi-factor dynamic pricing + PIX split: pricing by shift/holiday/complexity/travel, with automatic payout to the professional and commission retention through Asaas DICT",
+      "Multi-council compliance: registration verification across several professional councils (CFM, COREN, CRP...) and a photo gate with grace period resolved by a JWT claim — with no database round-trip"
+    ],
+    "results": [
+      "Platform in production (carematch.com.br) with an iOS/Android app, serving real bookings with PIX payments and verified professionals",
+      "Real-time chat and presence on a Rust gateway with far lower memory per connection than the previous stack",
+      "PIX payments with automatic commission split and auditable revenue recognition per service status",
+      "Onboarding with automated KYC, background checks and council verification, with mandatory photo and chat moderation"
+    ]
+  },
+  "carematch-web": {
+    "title": "CareMatch Web",
+    "description": "CareMatch corporate landing page — Next.js 16, React 19, Tailwind v4, SEO with JSON-LD and GEO for AI engines",
+    "longDescription": "CareMatch's corporate website, built as the product showcase and the entry point for app downloads. As CTO, I defined the stack and the SEO/content standard.\n\nBuilt with Next.js 16 (App Router) and React 19, styled with Tailwind CSS v4 (CSS-first setup with @theme tokens) and shadcn/ui components. It includes pages for patients and professionals, transparent pricing (12h to 48h shifts, with explicit commission and operating fee), FAQ, security/compliance and terms.\n\nThe differentiator is the discovery layer: structured SEO with JSON-LD (Organization, WebSite, FAQPage, Service, MobileApplication) and GEO (Generative Engine Optimization) — robots with an explicit allowlist for AI crawlers (GPTBot, ClaudeBot, Perplexity-Bot) and a curated llms.txt, making the site citable by AI assistants beyond traditional Google indexing. Dark mode via next-themes, accessibility (visible focus, prefers-reduced-motion) and continuous deployment on Vercel.",
+    "role": "CTO & Co-Founder",
+    "challenges": [
+      "Structured SEO with complete JSON-LD (Organization, WebSite, FAQPage, Service, MobileApplication)",
+      "GEO for AI engines: robots with an AI crawler allowlist (GPTBot, ClaudeBot, Perplexity-Bot) and a curated llms.txt",
+      "Transition to Tailwind CSS v4 (CSS-first with @theme tokens) while recomposing shadcn/ui components",
+      "Pricing and policies aligned to the product's real contract (transparent cancellation, commission and operating fee)"
+    ],
+    "results": [
+      "Responsive, accessible landing page with dark mode and continuous deployment on Vercel",
+      "A site citable by AI assistants beyond traditional Google indexing",
+      "Dedicated pages for patients and professionals with transparent pricing",
+      "Optimized Core Web Vitals with AVIF/WebP images and on-demand 3D loading"
+    ]
+  },
+  "carematch-admin": {
+    "title": "CareMatch Admin",
+    "description": "CareMatch admin panel for professional approval and compliance — React 19, Refine 5, Ant Design 6 and Vite",
+    "longDescription": "CareMatch's internal admin panel, used by the operations team to approve professionals, review documents and manage compliance. As CTO, I defined the architecture and the data contract with the backend.\n\nA SPA built with React 19 + Vite and Refine 5 (a headless admin framework) on top of Ant Design 6, with TanStack Query (through Refine) and a custom Axios dataProvider consuming the .NET backend's administrative API (/api/v1/admin) with JWT authentication.\n\nThe core is professional approval with dynamic validation: the approve button only enables when there are no rejected documents, an identity document (RG or CNH) is present, and a professional registration exists for the specialties that require one — with a tooltip explaining exactly what is missing. The detail modal refetches automatically after approving/rejecting each document, with per-item loading. It also includes a KPI dashboard (users, professionals, pending approvals, iOS/Android split), registry-check management (Didit/InfoSimples) and auditing.",
+    "role": "CTO & Co-Founder",
+    "challenges": [
+      "Dynamic approval validation: compound rules (no rejected documents + identity + registration per specialty) with a tooltip explaining the blocker",
+      "Detail modal with automatic refetch and per-document loading after each approval/rejection",
+      "Custom Refine dataProvider mapping the .NET backend's REST contract with strict typing",
+      "Compliance management: registry checks (Didit/InfoSimples) and auditing with manual batch review"
+    ],
+    "results": [
+      "Professional approval in minutes with automatic validation, eliminating manual errors",
+      "Operational and financial KPI dashboard with correct revenue recognition",
+      "Smooth document review flow, with no modal reopening",
+      "End-to-end typed panel, resilient to API shape changes"
+    ]
+  },
+  "agata-martins-advocacia": {
+    "title": "Ágata Martins Law Firm",
+    "description": "High-performance corporate website for a law firm — Next.js 15, React 19, custom design system and conversion focus",
+    "longDescription": "Modern corporate website for the Ágata Martins law firm, which focuses on family and civil law. Built from scratch with Next.js 15.5 (App Router) and React 19, leveraging React Server Components and static generation to hand Google pure HTML before hydration.\n\nThe visual identity was designed around Marsala (#692046) and Gold (#D4AF37), conveying seriousness and prestige, with a design system based on design tokens (CSS variables) that allows a full rebrand by editing a single file.\n\nThe SWC compiler strips console.logs in production and surgically minifies the JS bundle, speeding up First Contentful Paint. Images are processed on the fly by Sharp into WebP/AVIF tailored to the visitor's device.\n\nA sticky header with a practice-areas dropdown and strategic WhatsApp CTAs, an expandable FAQ and funnel-shaped smooth scrolling guide the user toward conversion. Google Analytics and Facebook SDK integration prepare the site for paid traffic campaigns with full click and drop-off tracking.",
+    "role": "Full Stack Developer and Designer",
+    "challenges": [
+      "Scalable design system with design tokens: CSS variables (--marsala, --gold) with light/dark palettes and soft/medium/hard shadows — rebrand in a single file",
+      "Formidable SEO for the legal niche: App Router with nested layouts, a dedicated Metadata API per page and static generation delivering pure HTML to Google's crawler",
+      "Extreme bundle optimization: SWC minifier with automatic console.log removal in production, image processing via Sharp into device-tailored WebP/AVIF",
+      "Conversion-driven UX: a reading funnel with smooth scrolling, a sticky header with practice-area dropdowns and strategic WhatsApp CTAs"
+    ],
+    "results": [
+      "Optimized Core Web Vitals through static generation and images processed on the fly by Sharp",
+      "Design token based design system with a Marsala + Gold identity — serif typography for headings, sans-serif for body",
+      "Google Analytics and Facebook SDK integration preparing the site for paid traffic campaigns with full tracking",
+      "Mobile-first layout with thumb-reachable buttons and a strict focus on converting visitors into clients"
+    ]
+  },
+  "studyflow": {
+    "title": "Concursando360",
+    "description": "B2C study management platform in a monorepo — NestJS 11, Next.js 16, React Native (Expo 54), Docker and VPS",
+    "longDescription": "Concursando360 is a complete B2C platform for planning and managing study routines for public-exam candidates. The engineering differentiator is the monorepo structure: three independent applications (backend, web and mobile) coexist in a single repository with shared code standards, orchestrated deployment and centralized maintenance.\n\nThe NestJS 11 backend uses PostgreSQL + TypeORM, JWT authentication with Argon2 hashing (winner of the Password Hashing Competition, resistant to GPU/ASIC attacks), Helmet and Throttler protection against brute force, Stripe integration for subscriptions and Resend for transactional email.\n\nThe web platform uses Next.js 16.1 with React 19.2 and Tailwind CSS v4, adopting React Server Components to ship the minimum amount of JavaScript to the browser.\n\nThe mobile app (React Native + Expo SDK 54) follows Feature-Sliced Design with isolated domains (Schedule, Study Sessions, etc.), Expo Router for file-based routing with deep linking, expo-secure-store for tokens in the device's native vault, haptics, push notifications and monetization through Google Mobile Ads.\n\nThe infrastructure is fully dockerized with automated scripts and self-hosted deployment on a Hostinger VPS, removing the dependency on expensive PaaS and cutting operating cost.",
+    "role": "Full Stack Architect and Developer",
+    "challenges": [
+      "Monorepo with 3 independent applications (backend, web, mobile) in a single repository with shared code standards and orchestrated deployment",
+      "Advanced security with Argon2 (GPU/ASIC resistant), short-lived JWTs, Helmet and Throttler rate limiting against brute force",
+      "Feature-Sliced Design on mobile: isolated domains (Schedule, Study Sessions) with UI, services and hooks colocated per feature",
+      "Dockerized self-hosting on a VPS: dropping expensive PaaS with automated build and deploy scripts (docker-compose.prod.yml)"
+    ],
+    "results": [
+      "NestJS 11 backend with a modular DI architecture, Stripe monetization and transactional email via Resend",
+      "Next.js 16 web app with React Server Components — minimum JS shipped to the browser for maximum performance",
+      "React Native app with Expo Router, native secure store, haptics, push notifications and Google Mobile Ads",
+      "Complete Docker infrastructure with self-hosted deployment cutting operating cost versus Vercel/Heroku"
+    ]
+  },
+  "stormdb": {
+    "title": "StormDB",
+    "description": "High-performance in-memory database written from scratch in Rust — Redis protocol compatible (RESP2), 110k ops/s",
+    "longDescription": "StormDB is an in-memory database built from scratch in Rust, 100% compatible with the Redis protocol (RESP2). Clients and libraries from the Redis ecosystem connect natively with no adaptation.\n\nThe architecture uses Cargo Workspaces with independent crates: storage (data engine), protocol (zero-copy RESP2 parser), server (TCP layer + Tokio) and monitor/cli (native management clients).\n\nConcurrency uses DashMap with automatic sharding: reads (GET) run lock-free while writes (SET) lock only the exact memory shard being accessed, reaching ~110,000 ops/s on GET and ~30µs per PING. The zero-copy parser reads straight from the TCP socket buffer through Bytes with no heap allocation.\n\nFor durability I implemented AOF (Append-Only File) with async I/O through Tokio and controlled fsync, enabling full crash recovery. Master-slave replication uses an async broadcast stream over TCP for horizontal read scaling. Real-time Pub/Sub works as an efficient message broker over Rust's native multithreaded channels.\n\nIt ships with an integrated TUI dashboard for real-time terminal monitoring and Docker containerization with docker-compose for a master + replica cluster on an isolated stormnet.",
+    "role": "Creator and Systems Engineer",
+    "challenges": [
+      "Extreme concurrency: DashMap with automatic sharding for lock-free reads across thousands of simultaneous connections, with no global mutex",
+      "Zero-copy RESP2 protocol parser: reading straight from the TCP buffer through Bytes with no heap allocation, reaching ~30µs per PING",
+      "AOF durability: intercepting mutating operations with async disk writes through Tokio and controlled fsync for crash recovery",
+      "Distributed master-slave replication: an async broadcast stream over TCP syncing mutations to every replica in real time"
+    ],
+    "results": [
+      "Benchmark of ~110,000 GET/s proving the architectural decisions removed overhead and run at the hardware limit",
+      "Full Redis protocol compatibility — any Redis client (redis-cli, ioredis, Jedis) connects natively",
+      "Cargo Workspaces with isolated crates (storage, protocol, server, monitor, cli) for independent testing and maintenance",
+      "Docker cluster with master + replica on an isolated stormnet starting with a single command"
+    ]
+  },
+  "osjeff": {
+    "title": "OSjeff",
+    "description": "x86_64 operating system written from scratch in Rust — bootloader, kernel, preemptive scheduler and its own GUI, with no Linux underneath",
+    "longDescription": "OSjeff is a bare-metal operating system for the x86_64 architecture, built from scratch in Rust nightly and Assembly, running with no dependency on Linux or any underlying OS — only the bootloader (BIOS/UEFI) and its own kernel.\n\nThe kernel implements a real preemptive scheduler: the context switch is forced inside the PIT timer handler at 250Hz, saving and restoring every register through naked Assembly functions (iretq) — a thread looping forever without yielding gives up the CPU only because the timer preempts it. Memory management uses a thread-safe heap allocator implementing Rust's GlobalAlloc trait, enabling Vec, String and Box inside the kernel without libc, with a free list and automatic coalescing of free blocks.\n\nThe graphics layer uses a compositor with damage tracking: instead of redrawing the whole screen every frame, it caches the static layer (wallpaper + idle windows), computes the damage rectangle and blits only the affected region to VRAM — cost O(window), not O(screen). It renders at 1024×768 in 32-bit color with double buffering.\n\nThe system ships its own drivers (PS/2 keyboard and mouse over IRQ, ATA-PIO disk, NE2000 NIC with an IPv4/ICMP stack that answers ping, RTC), the OJFS filesystem for saving/loading files, copy/paste between apps and 4 native applications (Terminal, text editor, task manager and calculator). All pure logic (parser, editor, window geometry, heap, filesystem) lives in a no_std library testable on the host, with 152 tests and ~98% coverage.",
+    "role": "Creator and Systems Engineer",
+    "challenges": [
+      "A real preemptive scheduler: context switch forced inside the PIT timer ISR (250Hz) with naked Assembly functions saving every register through iretq",
+      "Thread-safe heap allocator implementing GlobalAlloc to enable Vec/String/Box in a bare-metal kernel without libc, with a free list and coalescing",
+      "Damage-tracking compositor: redrawing only the affected rectangle (O(window)) instead of the whole screen, with double buffering at 1024×768 / 32-bit",
+      "Hardware drivers from scratch: PS/2 keyboard/mouse over IRQ, ATA-PIO disk, NE2000 NIC with an IPv4/ICMP stack and RTC, all on top of the IDT and a remapped 8259 PIC"
+    ],
+    "results": [
+      "A working bare-metal OS booting on real hardware and QEMU, with no Linux dependency whatsoever",
+      "Pure logic isolated in a no_std library testable on the host with 152 tests and ~98% coverage",
+      "4 native applications (Terminal, editor, task manager, calculator) with copy/paste and the OJFS filesystem",
+      "A custom network stack answering ping (gratuitous ARP + IPv4 + ICMP)"
+    ]
+  },
+  "tribuna": {
+    "title": "Tribuna",
+    "description": "Legal SaaS that drafts court filings with AI in minutes — Next.js, FastAPI, OpenAI, Stripe and DOCX export ready to file",
+    "longDescription": "Tribuna is a SaaS for law firms that automates the drafting of court filings with AI, from template to DOCX export in seconds, freeing hours of repetitive work so lawyers can focus on strategy and clients.\n\nThe Next.js frontend delivers a dark/light experience with its own design system, while the async FastAPI backend orchestrates generation through OpenAI plus document, deadline and case management in a single dashboard. Persistence uses PostgreSQL with Redis for cache and queues, and heavy tasks (document generation and rendering) are processed asynchronously with Celery.\n\nMonetization runs through Stripe with recurring subscriptions. The platform covers multiple filing types, offers a client dashboard and exports the final document as a DOCX already formatted and ready to file — closing the lawyer's loop without leaving the system.",
+    "role": "Full Stack Architect and Developer",
+    "challenges": [
+      "AI-generated filings consistent enough for real legal use, produced from parameterized templates",
+      "Async backend with FastAPI + Celery + Redis to process DOCX generation and rendering without blocking the request",
+      "DOCX export faithful to court formatting, ready to file directly",
+      "Recurring subscriptions with Stripe and plan-based access control"
+    ],
+    "results": [
+      "Automatic generation of multiple filing types from AI-powered templates",
+      "Formatted DOCX export ready to file in seconds",
+      "Scalable async backend (FastAPI + Celery + Redis) with PostgreSQL",
+      "Monetization through Stripe with recurring subscriptions and a client dashboard"
+    ]
+  },
+  "djf-erp": {
+    "title": "DJF ERP",
+    "description": "Financial automation for a family office — brokerage ingestion, analysis with AI agents (Gemini + Claude) and reports over Telegram",
+    "longDescription": "DJF ERP is a financial automation system for a family office that turns brokerage statements into consolidated intelligence, with AI analysis and reports delivered over Telegram — no manual spreadsheets.\n\nThe data core is a PostgreSQL database with isolated schemas (raw_data for raw ingestion and analytics_views for analytical views), fed by a monthly financial ETL pipeline. Orchestration uses 5 n8n workflows that handle CSV ingestion, normalization, categorization and report dispatch.\n\nThe intelligence layer combines 3 AI agents: a classifier (Gemini) that categorizes transactions, an analyst (Claude) that produces monthly insights and a reporter that delivers the reports. The whole infrastructure runs on Docker Compose, and the consumption interface is a Telegram bot, keeping the flow simple for the family office's end user.",
+    "role": "Architect and Developer",
+    "challenges": [
+      "Monthly financial ETL pipeline ingesting CSVs from multiple brokerages with heterogeneous formats",
+      "Isolated PostgreSQL schemas (raw_data vs analytics_views) separating raw data from analytical views",
+      "Orchestrating 3 AI agents (Gemini + Claude) to classify transactions and produce insights",
+      "Delivering reports through a Telegram bot while keeping the experience simple for the family office"
+    ],
+    "results": [
+      "Full automation of the monthly financial flow, eliminating manual spreadsheet consolidation",
+      "5 n8n workflows covering ingestion, normalization, categorization and reporting",
+      "AI analysis with transaction classification and monthly insights",
+      "Consolidated reports delivered automatically over Telegram"
+    ]
+  },
+  "mentorcursos": {
+    "title": "MentorCursos",
+    "description": "SaaS dashboard for centrally managing multiple Moodle instances — Next.js, Supabase, PostgreSQL and WhatsApp/email integration",
+    "longDescription": "MentorCursos is a SaaS for education managers that centralizes control of multiple Moodle instances in a single dashboard — students, courses and certificates from several platforms viewed and managed in one place.\n\nBuilt with Next.js (App Router), React and TypeScript, it consumes each instance's Moodle REST API and consolidates the data in Supabase/PostgreSQL. The dashboard brings statistics and charts (Recharts), user and course CRUD and certificate management.\n\nBackground processing is orchestrated with Inngest, and student communication integrates WhatsApp and email, closing the management and engagement loop without the manager having to log into each Moodle individually.",
+    "role": "Full Stack Developer",
+    "challenges": [
+      "Integrating the Moodle REST API of multiple instances and consolidating the data into a single dashboard",
+      "Background sync and processing with Inngest without blocking the UI",
+      "Centralized management of users, courses and certificates from distinct platforms",
+      "Student communication integration over WhatsApp and email"
+    ],
+    "results": [
+      "A single dashboard consolidating students, courses and certificates from several Moodle instances",
+      "Dashboard with statistics and charts (Recharts) and complete CRUD",
+      "Background processing orchestrated with Inngest",
+      "Integrated communication channels (WhatsApp and email)"
+    ]
+  },
+  "funil-comercial-ia": {
+    "title": "AI-Powered WhatsApp Sales Funnel",
+    "description": "WhatsApp sales funnel automation that classifies leads with AI and moves them through the funnel with no manual work — n8n, Evolution API and OpenAI",
+    "longDescription": "A WhatsApp sales funnel automation that receives messages, classifies leads with AI and moves each lead through the sales funnel with no manual intervention, from first contact to post-call follow-up.\n\nThe orchestrator is n8n (self-hosted behind Traefik). Messages arrive through the Evolution API (WhatsApp) webhook; audio is downloaded and transcribed with Whisper, and the content is classified into 10 funnel statuses (lead, in progress, negotiating, call scheduled, converted, declined, etc.) by a GPT-4o-mini model with a prompt rich in real Brazilian Portuguese nuance — slang, abbreviations and times expressed in natural language. Each lead's state is persisted with a chronological history.\n\nThe differentiator is the fault-tolerant architecture with parallel workflows: a Shadow Trigger moves leads stalled by timeout, a post-call confirmation flow automatically asks the team whether the meeting happened, a proactive health check detects abnormal silence (>6h without updates) and alerts before a silent failure goes unnoticed, and a monitor checks connection state. PostgreSQL backs both n8n and Evolution.",
+    "role": "Automation Architect and Developer",
+    "challenges": [
+      "Classifying leads into 10 funnel statuses with AI able to understand real Portuguese nuance (slang, abbreviations, times in natural language)",
+      "Transcribing WhatsApp audio with Whisper before classification",
+      "Fault-tolerant architecture with parallel workflows (lead timeout, post-call confirmation, connection monitor)",
+      "Proactive health check detecting silent failures (>6h without updates) before they compromise the funnel"
+    ],
+    "results": [
+      "Sales funnel moved automatically by AI, from first contact to post-call follow-up",
+      "Classification into 10 statuses with GPT-4o-mini and audio transcription via Whisper",
+      "Resilient parallel workflows: timeout, post-call confirmation, health check and connection monitor",
+      "Proactive detection of silent failures preventing lead loss"
+    ]
+  }
+}

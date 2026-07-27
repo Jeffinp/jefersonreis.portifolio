@@ -1,25 +1,22 @@
 import type { Skill, SkillCategory, SkillGroup } from '@/types'
 
 /**
- * Lista completa de skills/habilidades
+ * Stack técnica.
+ *
+ * `focus: true` marca o que está em uso ativo hoje — é o que aparece primeiro em
+ * cada grupo e recebe destaque visual. O restante é ferramenta conhecida e já
+ * usada em produção, mas fora da rotação atual. A distinção existe porque uma
+ * lista plana de dezenas de tecnologias não comunica onde está a profundidade.
  */
 export const skills: Skill[] = [
-  // ==================== 6 Years ====================
+  // ==================== Frontend ====================
   {
-    id: 'html5',
-    name: 'HTML5',
+    id: 'typescript',
+    name: 'TypeScript',
     category: 'frontend',
     level: 'expert',
-    icon: '/assets/images/skills/html5.svg',
-    yearsOfExperience: 6,
-  },
-  {
-    id: 'css3',
-    name: 'CSS3',
-    category: 'frontend',
-    level: 'expert',
-    icon: '/assets/images/skills/css3.svg',
-    yearsOfExperience: 6,
+    icon: '/assets/images/skills/typescript.svg',
+    focus: true,
   },
   {
     id: 'javascript',
@@ -27,15 +24,7 @@ export const skills: Skill[] = [
     category: 'frontend',
     level: 'expert',
     icon: '/assets/images/skills/javascript.svg',
-    yearsOfExperience: 6,
-  },
-  {
-    id: 'typescript',
-    name: 'TypeScript',
-    category: 'frontend',
-    level: 'expert',
-    icon: '/assets/images/skills/typescript.svg',
-    yearsOfExperience: 6,
+    focus: true,
   },
   {
     id: 'react',
@@ -43,7 +32,7 @@ export const skills: Skill[] = [
     category: 'frontend',
     level: 'expert',
     icon: '/assets/images/skills/react.svg',
-    yearsOfExperience: 6,
+    focus: true,
   },
   {
     id: 'nextjs',
@@ -51,23 +40,7 @@ export const skills: Skill[] = [
     category: 'frontend',
     level: 'expert',
     icon: '/assets/images/skills/nextjs.svg',
-    yearsOfExperience: 6,
-  },
-  {
-    id: 'vuejs',
-    name: 'Vue.js',
-    category: 'frontend',
-    level: 'advanced',
-    icon: '/assets/images/skills/vuejs.svg',
-    yearsOfExperience: 6,
-  },
-  {
-    id: 'angular',
-    name: 'Angular',
-    category: 'frontend',
-    level: 'advanced',
-    icon: '/assets/images/skills/angular.svg',
-    yearsOfExperience: 6,
+    focus: true,
   },
   {
     id: 'tailwind',
@@ -75,7 +48,21 @@ export const skills: Skill[] = [
     category: 'frontend',
     level: 'expert',
     icon: '/assets/images/skills/tailwind.svg',
-    yearsOfExperience: 6,
+    focus: true,
+  },
+  {
+    id: 'html5',
+    name: 'HTML5',
+    category: 'frontend',
+    level: 'expert',
+    icon: '/assets/images/skills/html5.svg',
+  },
+  {
+    id: 'css3',
+    name: 'CSS3',
+    category: 'frontend',
+    level: 'expert',
+    icon: '/assets/images/skills/css3.svg',
   },
   {
     id: 'sass',
@@ -83,7 +70,53 @@ export const skills: Skill[] = [
     category: 'frontend',
     level: 'advanced',
     icon: '/assets/images/skills/sass.svg',
-    yearsOfExperience: 6,
+  },
+  {
+    id: 'angular',
+    name: 'Angular',
+    category: 'frontend',
+    level: 'advanced',
+    icon: '/assets/images/skills/angular.svg',
+  },
+  {
+    id: 'vuejs',
+    name: 'Vue.js',
+    category: 'frontend',
+    level: 'intermediate',
+    icon: '/assets/images/skills/vuejs.svg',
+  },
+
+  // ==================== Backend ====================
+  {
+    id: 'csharp',
+    name: 'C#',
+    category: 'backend',
+    level: 'expert',
+    icon: '/assets/images/skills/csharp.svg',
+    focus: true,
+  },
+  {
+    id: 'dotnet',
+    name: '.NET',
+    category: 'backend',
+    level: 'expert',
+    icon: '/assets/images/skills/dotnet.svg',
+    focus: true,
+  },
+  {
+    id: 'java',
+    name: 'Java',
+    category: 'backend',
+    level: 'advanced',
+    focus: true,
+  },
+  {
+    id: 'rust',
+    name: 'Rust',
+    category: 'backend',
+    level: 'advanced',
+    icon: '/assets/images/skills/rust.svg',
+    focus: true,
   },
   {
     id: 'nodejs',
@@ -91,39 +124,22 @@ export const skills: Skill[] = [
     category: 'backend',
     level: 'expert',
     icon: '/assets/images/skills/nodejs.svg',
-    yearsOfExperience: 6,
+    focus: true,
+  },
+  {
+    id: 'nestjs',
+    name: 'NestJS',
+    category: 'backend',
+    level: 'advanced',
+    icon: '/assets/images/skills/nestjs.svg',
+    focus: true,
   },
   {
     id: 'python',
     name: 'Python',
     category: 'backend',
-    level: 'expert',
+    level: 'advanced',
     icon: '/assets/images/skills/python.svg',
-    yearsOfExperience: 6,
-  },
-  {
-    id: 'csharp',
-    name: 'C#',
-    category: 'backend',
-    level: 'advanced',
-    icon: '/assets/images/skills/csharp.svg',
-    yearsOfExperience: 6,
-  },
-  {
-    id: 'django',
-    name: 'Django',
-    category: 'backend',
-    level: 'advanced',
-    icon: '/assets/images/skills/django.svg',
-    yearsOfExperience: 6,
-  },
-  {
-    id: 'flask',
-    name: 'Flask',
-    category: 'backend',
-    level: 'advanced',
-    icon: '/assets/images/skills/flask.svg',
-    yearsOfExperience: 6,
   },
   {
     id: 'fastapi',
@@ -131,113 +147,6 @@ export const skills: Skill[] = [
     category: 'backend',
     level: 'advanced',
     icon: '/assets/images/skills/fastapi.svg',
-    yearsOfExperience: 6,
-  },
-  {
-    id: 'dotnet',
-    name: '.NET',
-    category: 'backend',
-    level: 'advanced',
-    icon: '/assets/images/skills/dotnet.svg',
-    yearsOfExperience: 6,
-  },
-  {
-    id: 'postgresql',
-    name: 'PostgreSQL',
-    category: 'database',
-    level: 'expert',
-    icon: '/assets/images/skills/postgresql.svg',
-    yearsOfExperience: 6,
-  },
-  {
-    id: 'mysql',
-    name: 'MySQL',
-    category: 'database',
-    level: 'expert',
-    icon: '/assets/images/skills/mysql.svg',
-    yearsOfExperience: 6,
-  },
-  {
-    id: 'mariadb',
-    name: 'MariaDB',
-    category: 'database',
-    level: 'advanced',
-    icon: '/assets/images/skills/mariadb.svg',
-    yearsOfExperience: 6,
-  },
-  {
-    id: 'redis',
-    name: 'Redis',
-    category: 'database',
-    level: 'advanced',
-    icon: '/assets/images/skills/redis.svg',
-    yearsOfExperience: 6,
-  },
-  {
-    id: 'firebase',
-    name: 'Firebase',
-    category: 'database',
-    level: 'expert',
-    icon: '/assets/images/skills/firebase.svg',
-    yearsOfExperience: 6,
-  },
-  {
-    id: 'supabase',
-    name: 'Supabase',
-    category: 'database',
-    level: 'advanced',
-    icon: '/assets/images/skills/supabase.svg',
-    yearsOfExperience: 6,
-  },
-  {
-    id: 'docker',
-    name: 'Docker',
-    category: 'database',
-    level: 'advanced',
-    icon: '/assets/images/skills/docker.svg',
-    yearsOfExperience: 6,
-  },
-  {
-    id: 'gcp',
-    name: 'Google Cloud',
-    category: 'database',
-    level: 'intermediate',
-    icon: '/assets/images/skills/gcp.svg',
-    yearsOfExperience: 6,
-  },
-  {
-    id: 'vercel',
-    name: 'Vercel',
-    category: 'database',
-    level: 'expert',
-    icon: '/assets/images/skills/vercel.svg',
-    yearsOfExperience: 6,
-  },
-  {
-    id: 'figma',
-    name: 'Figma',
-    category: 'tools',
-    level: 'expert',
-    icon: '/assets/images/skills/figma.svg',
-    yearsOfExperience: 6,
-  },
-  {
-    id: 'git',
-    name: 'Git',
-    category: 'tools',
-    level: 'expert',
-    icon: '/assets/images/skills/git.svg',
-    yearsOfExperience: 6,
-  },
-
-  // ==================== 5 Years ====================
-  {
-    id: 'nestjs',
-    name: 'NestJS',
-    category: 'backend',
-    level: 'advanced',
-    icon: '/assets/images/skills/nestjs.svg',
-    yearsOfExperience: 5,
   },
   {
     id: 'go',
@@ -245,15 +154,6 @@ export const skills: Skill[] = [
     category: 'backend',
     level: 'intermediate',
     icon: '/assets/images/skills/go.svg',
-    yearsOfExperience: 5,
-  },
-  {
-    id: 'rust',
-    name: 'Rust',
-    category: 'backend',
-    level: 'intermediate',
-    icon: '/assets/images/skills/rust.svg',
-    yearsOfExperience: 5,
   },
   {
     id: 'cpp',
@@ -261,7 +161,38 @@ export const skills: Skill[] = [
     category: 'backend',
     level: 'intermediate',
     icon: '/assets/images/skills/cpp.svg',
-    yearsOfExperience: 5,
+  },
+  {
+    id: 'php',
+    name: 'PHP',
+    category: 'backend',
+    level: 'intermediate',
+    icon: '/assets/images/skills/php.svg',
+  },
+
+  // ==================== Mobile ====================
+  {
+    id: 'react-native',
+    name: 'React Native',
+    category: 'mobile',
+    level: 'expert',
+    icon: '/assets/images/skills/react.svg',
+    focus: true,
+  },
+  {
+    id: 'kotlin',
+    name: 'Kotlin',
+    category: 'mobile',
+    level: 'advanced',
+    icon: '/assets/images/skills/kotlin.svg',
+    focus: true,
+  },
+  {
+    id: 'swift',
+    name: 'Swift',
+    category: 'mobile',
+    level: 'intermediate',
+    focus: true,
   },
   {
     id: 'flutter',
@@ -269,7 +200,6 @@ export const skills: Skill[] = [
     category: 'mobile',
     level: 'advanced',
     icon: '/assets/images/skills/flutter.svg',
-    yearsOfExperience: 5,
   },
   {
     id: 'dart',
@@ -277,43 +207,103 @@ export const skills: Skill[] = [
     category: 'mobile',
     level: 'advanced',
     icon: '/assets/images/skills/dart.svg',
-    yearsOfExperience: 5,
-  },
-  {
-    id: 'kotlin',
-    name: 'Kotlin',
-    category: 'mobile',
-    level: 'intermediate',
-    icon: '/assets/images/skills/kotlin.svg',
-    yearsOfExperience: 5,
-  },
-  {
-    id: 'react-native',
-    name: 'React Native',
-    category: 'mobile',
-    level: 'advanced',
-    icon: '/assets/images/skills/react.svg',
-    yearsOfExperience: 5,
   },
 
-  // ==================== 4 Years ====================
+  // ==================== Database & Cloud ====================
   {
-    id: 'php',
-    name: 'PHP',
-    category: 'backend',
-    level: 'advanced',
-    icon: '/assets/images/skills/php.svg',
-    yearsOfExperience: 4,
+    id: 'postgresql',
+    name: 'PostgreSQL',
+    category: 'database',
+    level: 'expert',
+    icon: '/assets/images/skills/postgresql.svg',
+    focus: true,
   },
   {
-    id: 'laravel',
-    name: 'Laravel',
-    category: 'backend',
+    id: 'docker',
+    name: 'Docker',
+    category: 'database',
     level: 'advanced',
-    icon: '/assets/images/skills/laravel.svg',
-    yearsOfExperience: 4,
+    icon: '/assets/images/skills/docker.svg',
+    focus: true,
+  },
+  {
+    id: 'redis',
+    name: 'Redis',
+    category: 'database',
+    level: 'advanced',
+    icon: '/assets/images/skills/redis.svg',
+    focus: true,
+  },
+  {
+    id: 'mysql',
+    name: 'MySQL',
+    category: 'database',
+    level: 'advanced',
+    icon: '/assets/images/skills/mysql.svg',
+  },
+  {
+    id: 'firebase',
+    name: 'Firebase',
+    category: 'database',
+    level: 'advanced',
+    icon: '/assets/images/skills/firebase.svg',
+  },
+  {
+    id: 'supabase',
+    name: 'Supabase',
+    category: 'database',
+    level: 'advanced',
+    icon: '/assets/images/skills/supabase.svg',
+  },
+  {
+    id: 'gcp',
+    name: 'Google Cloud',
+    category: 'database',
+    level: 'intermediate',
+    icon: '/assets/images/skills/gcp.svg',
+  },
+  {
+    id: 'vercel',
+    name: 'Vercel',
+    category: 'database',
+    level: 'expert',
+    icon: '/assets/images/skills/vercel.svg',
+  },
+
+  // ==================== Tools ====================
+  {
+    id: 'git',
+    name: 'Git',
+    category: 'tools',
+    level: 'expert',
+    icon: '/assets/images/skills/git.svg',
+    focus: true,
+  },
+  {
+    id: 'linux',
+    name: 'Linux',
+    category: 'tools',
+    level: 'advanced',
+    icon: '/assets/images/skills/linux.svg',
+    focus: true,
+  },
+  {
+    id: 'figma',
+    name: 'Figma',
+    category: 'tools',
+    level: 'advanced',
+    icon: '/assets/images/skills/figma.svg',
   },
 ]
+
+/** Stack em foco primeiro, preservando a ordem declarada dentro de cada bloco. */
+const byFocusFirst = (category: SkillCategory): Skill[] => {
+  const inCategory = skills.filter((skill) => skill.category === category)
+  return [
+    ...inCategory.filter((skill) => skill.focus),
+    ...inCategory.filter((skill) => !skill.focus),
+  ]
+}
 
 /**
  * Grupos de skills por categoria
@@ -323,31 +313,31 @@ export const skillGroups: SkillGroup[] = [
     category: 'frontend',
     label: 'Frontend Development',
     icon: 'Code2', // Lucide icon name
-    skills: skills.filter((s) => s.category === 'frontend'),
+    skills: byFocusFirst('frontend'),
   },
   {
     category: 'backend',
     label: 'Backend Development',
     icon: 'Server', // Lucide icon name
-    skills: skills.filter((s) => s.category === 'backend'),
+    skills: byFocusFirst('backend'),
   },
   {
     category: 'mobile',
     label: 'Mobile Development',
     icon: 'Smartphone', // Lucide icon name
-    skills: skills.filter((s) => s.category === 'mobile'),
+    skills: byFocusFirst('mobile'),
   },
   {
     category: 'database',
     label: 'Database & Cloud',
     icon: 'Cloud', // Lucide icon name
-    skills: skills.filter((s) => s.category === 'database'),
+    skills: byFocusFirst('database'),
   },
   {
     category: 'tools',
     label: 'Tools',
     icon: 'Wrench', // Lucide icon name
-    skills: skills.filter((s) => s.category === 'tools'),
+    skills: byFocusFirst('tools'),
   },
 ]
 
@@ -363,6 +353,13 @@ export function getSkillsByCategory(category: SkillCategory): Skill[] {
  */
 export function getSkillsByLevel(level: Skill['level']): Skill[] {
   return skills.filter((skill) => skill.level === level)
+}
+
+/**
+ * Helper: Obter a stack em uso ativo
+ */
+export function getFocusSkills(): Skill[] {
+  return skills.filter((skill) => skill.focus)
 }
 
 /**

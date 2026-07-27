@@ -19,6 +19,14 @@ export function SkillsSection() {
         description={t('description')}
       />
 
+      <div className="text-muted-foreground mb-10 flex items-center justify-center gap-2 text-xs">
+        <span
+          aria-hidden="true"
+          className="border-primary/45 ring-primary/15 bg-card/80 h-3 w-3 rounded-[4px] border ring-2"
+        />
+        {t('focusLegend')}
+      </div>
+
       <div className="space-y-12">
         {skillGroups.map((group) => {
           const IconComponent = LucideIcons[

@@ -44,7 +44,9 @@
   "skills": {
     "subtitle": "Stack",
     "title": "Ferramentas do dia a dia",
-    "description": "Tecnologias que uso no fluxo de trabalho"
+    "description": "Tecnologias que uso no fluxo de trabalho",
+    "focusLabel": "stack atual",
+    "focusLegend": "Destacadas: stack em uso ativo hoje. As demais já usei em produção e mantenho na bagagem."
   },
   "projects": {
     "subtitle": "Trabalhos",
@@ -53,7 +55,23 @@
     "all": "Todos",
     "empty": "Nenhum projeto nesta categoria.",
     "featured": "Destaque",
-    "noImage": "Sem imagem disponível"
+    "noImage": "Sem imagem disponível",
+    "modal": {
+      "technologies": "Tecnologias",
+      "about": "Sobre o Projeto",
+      "challenges": "Desafios Técnicos",
+      "results": "Resultados",
+      "viewDemo": "Ver Demo",
+      "viewCode": "Ver Código",
+      "solo": "Solo",
+      "teamSize": "{count} pessoas",
+      "present": "presente"
+    },
+    "gallery": {
+      "imageAlt": "{title} — imagem {index}",
+      "previousImage": "Imagem anterior",
+      "nextImage": "Próxima imagem"
+    }
   },
   "testimonials": {
     "subtitle": "Depoimentos",

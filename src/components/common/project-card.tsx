@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { useLocalizedProject } from '@/hooks'
 import type { Project } from '@/types'
 
 interface ProjectCardProps {
@@ -15,7 +16,11 @@ interface ProjectCardProps {
   onDetails?: (project: Project, trigger: HTMLButtonElement) => void
 }
 
-export function ProjectCard({ project, onDetails }: ProjectCardProps) {
+export function ProjectCard({
+  project: rawProject,
+  onDetails,
+}: ProjectCardProps) {
+  const project = useLocalizedProject(rawProject)
   const t = useTranslations('projects')
   const tc = useTranslations('common')
   const [imageFailed, setImageFailed] = useState(false)

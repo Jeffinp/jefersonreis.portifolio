@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
+import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 
 interface ExpandableDescriptionProps {
@@ -14,6 +15,7 @@ export function ExpandableDescription({
   maxLines = 4,
   className,
 }: ExpandableDescriptionProps) {
+  const t = useTranslations('common')
   const [expanded, setExpanded] = useState(false)
   const [needsToggle, setNeedsToggle] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -60,7 +62,7 @@ export function ExpandableDescription({
           onClick={() => setExpanded((v) => !v)}
           className="text-primary text-sm font-medium hover:underline focus:outline-none"
         >
-          {expanded ? 'Ler menos' : 'Ler mais'}
+          {expanded ? t('viewLess') : t('viewMore')}
         </button>
       )}
     </div>
