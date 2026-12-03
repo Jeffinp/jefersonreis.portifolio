@@ -45,7 +45,7 @@ export const siteConfig = {
     ),
     linkedin: ensureProtocol(
       process.env['NEXT_PUBLIC_LINKEDIN_URL'] ||
-        'https://linkedin.com/in/jeferson-reis-877a942b7'
+        'https://linkedin.com/in/jeferson-reis-595989437'
     ),
     discord: discordInvite,
     instagram: 'https://instagram.com/jefersonreis.dev',
