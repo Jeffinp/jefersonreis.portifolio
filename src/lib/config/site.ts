@@ -43,10 +43,8 @@ export const siteConfig = {
     github: ensureProtocol(
       process.env['NEXT_PUBLIC_GITHUB_URL'] || 'https://github.com/jeffinp'
     ),
-    linkedin: ensureProtocol(
-      process.env['NEXT_PUBLIC_LINKEDIN_URL'] ||
-        'https://linkedin.com/in/jeferson-reis-595989437'
-    ),
+    // Fixo de propósito: a variável de ambiente no host mantinha o perfil antigo (invadido).
+    linkedin: 'https://linkedin.com/in/jeferson-reis-595989437',
     discord: discordInvite,
     instagram: 'https://instagram.com/jefersonreis.dev',
     twitter: 'https://twitter.com/jefersonreis',
