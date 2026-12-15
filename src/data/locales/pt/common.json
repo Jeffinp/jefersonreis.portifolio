@@ -1,12 +1,12 @@
 {
   "site": {
-    "description": "Desenvolvedor Full Stack com 9+ anos de experiência em React, Next.js e Node.js."
+    "description": "Desenvolvedor Full Stack com 9+ anos de experiência em .NET, Rust, Next.js e React Native."
   },
   "meta": {
     "title": "Jeferson Reis — Desenvolvedor Full Stack",
-    "description": "Desenvolvedor Full Stack com 9+ anos de experiência. Projetos em React, Next.js, TypeScript e Node.js. Base em Camaçari, BA — trabalho remoto.",
-    "ogDescription": "Desenvolvedor Full Stack com 9+ anos de experiência em React, Next.js e Node.js.",
-    "keywords": "portfólio desenvolvedor, desenvolvedor full stack, desenvolvedor react, desenvolvedor next.js, desenvolvedor typescript, projetos web"
+    "description": "Desenvolvedor Full Stack com 9+ anos de experiência. CTO da CareMatch, com projetos em .NET, Rust, Next.js, React Native e TypeScript. Base em Camaçari, BA — trabalho remoto.",
+    "ogDescription": "Desenvolvedor Full Stack com 9+ anos de experiência em .NET, Rust, Next.js e React Native.",
+    "keywords": "portfólio desenvolvedor, desenvolvedor full stack, desenvolvedor react, desenvolvedor next.js, desenvolvedor typescript, desenvolvedor .net, desenvolvedor rust, desenvolvedor react native, projetos web"
   },
   "seo": {
     "jobTitle": "Desenvolvedor Full Stack",
@@ -75,14 +75,14 @@
   "skills": {
     "subtitle": "Stack",
     "title": "Ferramentas do dia a dia",
-    "description": "Tecnologias que uso no fluxo de trabalho",
+    "description": "O que uso no dia a dia, com a stack atual em destaque",
     "focusLabel": "stack atual",
     "focusLegend": "Destacadas: stack em uso ativo hoje. As demais já usei em produção e mantenho na bagagem."
   },
   "projects": {
     "subtitle": "Trabalhos",
     "title": "Projetos selecionados",
-    "description": "Recortes do que construí recentemente",
+    "description": "Produtos em produção, sistemas escritos do zero e automações com IA",
     "all": "Todos",
     "empty": "Nenhum projeto nesta categoria.",
     "featured": "Destaque",

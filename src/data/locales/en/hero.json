@@ -3,7 +3,7 @@
     "greeting": "Hi, I'm",
     "name": "Jeferson Reis",
     "role": "Full-Stack Developer",
-    "description": "I build modern, scalable web applications with React, Next.js, and Node.js. Focused on performance, clean architecture, and code that lasts.",
+    "description": "I build products from the database to the app, with .NET, Rust, Next.js and React Native. CTO at CareMatch and author of Kitsune, an operating system written from scratch.",
     "cta": {
       "primary": "See projects",
       "secondary": "Download resume"

@@ -3,7 +3,7 @@
     "greeting": "Olá, eu sou",
     "name": "Jeferson Reis",
     "role": "Desenvolvedor Full Stack",
-    "description": "Construo aplicações web modernas e escaláveis com React, Next.js e Node.js. Foco em performance, arquitetura limpa e código que resiste ao tempo.",
+    "description": "Construo produtos do banco de dados ao app, com .NET, Rust, Next.js e React Native. CTO da CareMatch e autor do Kitsune, um sistema operacional escrito do zero.",
     "cta": {
       "primary": "Ver projetos",
       "secondary": "Baixar currículo"

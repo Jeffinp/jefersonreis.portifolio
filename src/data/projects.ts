@@ -21,7 +21,7 @@ export const projects: Project[] = [
     category: 'web',
     status: 'in-progress',
     featured: true,
-    order: 2,
+    order: 3,
     role: 'Desenvolvedor Full Stack',
     thumbnail: {
       url: '/assets/images/projects/web/project-uniagenda/login.webp',
@@ -80,7 +80,7 @@ export const projects: Project[] = [
     category: 'system',
     status: 'in-progress',
     featured: true,
-    order: 3,
+    order: 4,
     role: 'Arquiteto e Desenvolvedor Backend',
     images: [],
     tags: [
@@ -135,7 +135,7 @@ export const projects: Project[] = [
     category: 'mobile',
     status: 'in-progress',
     featured: true,
-    order: 4,
+    order: 5,
     role: 'Desenvolvedor Mobile',
     liveUrl:
       'https://play.google.com/store/apps/details?id=br.com.agendauni.app',
@@ -1295,70 +1295,98 @@ export const projects: Project[] = [
   },
 
   // ==========================================
-  // SYSTEMS ENGINEERING — OSJEFF (BARE-METAL OS)
+  // SYSTEMS ENGINEERING — KITSUNE (BARE-METAL OS)
   // ==========================================
 
   {
-    id: 'osjeff',
-    slug: 'osjeff',
-    title: 'OSjeff',
+    id: 'kitsune',
+    slug: 'kitsune',
+    title: 'Kitsune — Sistema Operacional',
     description:
-      'Sistema operacional x86_64 escrito do zero em Rust — bootloader, kernel, scheduler preemptivo e interface gráfica própria, sem Linux por baixo',
+      'Sistema operacional x86_64 escrito do zero em Rust: do firmware ao desktop animado, com navegador HTTPS, apps em sandbox WebAssembly e mais de 3.000 testes',
     longDescription:
-      'O OSjeff é um sistema operacional bare-metal para arquitetura x86_64, construído do zero em Rust nightly e Assembly, rodando sem nenhuma dependência de Linux ou de qualquer SO subjacente — apenas o bootloader (BIOS/UEFI) e o kernel próprio.\n\nO kernel implementa um scheduler preemptivo real: a troca de contexto é forçada no handler do timer PIT a 250Hz, salvando e restaurando todos os registradores via funções naked em Assembly (iretq) — uma thread em loop infinito sem yield só cede a CPU porque o timer a preempta. A gestão de memória usa um heap allocator thread-safe que implementa a trait GlobalAlloc do Rust, habilitando Vec, String e Box no kernel sem libc, com free-list e coalescência automática de blocos livres.\n\nA camada gráfica usa um compositor com damage tracking: em vez de redesenhar a tela inteira a cada frame, mantém cache da camada estática (wallpaper + janelas paradas), calcula o retângulo de dano e blita apenas a região afetada na VRAM — custo O(janela), não O(tela). Renderiza a 1024×768 em 32 bits com double buffering.\n\nO sistema traz drivers próprios (teclado e mouse PS/2 por IRQ, disco ATA-PIO, NIC NE2000 com stack IPv4/ICMP que responde ping, RTC), filesystem OJFS para salvar/carregar arquivos, copy/paste entre apps e 4 aplicativos nativos (Terminal, Editor de texto, Gerenciador de Tarefas e Calculadora). Toda a lógica pura (parser, editor, geometria de janelas, heap, filesystem) vive em uma biblioteca no_std testável no host, com 152 testes e ~98% de cobertura.',
+      'O Kitsune é um sistema operacional completo escrito do zero, sem uma linha emprestada de outro sistema. Sobe direto de BIOS ou UEFI para um desktop animado, em português e inglês, e fica em silêncio quando ninguém o usa: ocioso, o compositor dorme e a CPU fica livre. A imagem inteira, com 13 apps, tem cerca de 9 MB.\n\nO kernel tem scheduler preemptivo a 250 Hz, pilhas com página de guarda (uma thread que falha morre sozinha, sem derrubar a máquina), heap próprio e uma tela de erro que diz o que aconteceu em vez de travar. O sistema de arquivos, o OJFS v3, usa journal de metadados, dados copy-on-write, CRC32 e fsck a cada boot. A rede vai de virtio-net até TLS 1.3 com verificação de cadeia, nome e assinatura contra raízes embutidas, e o navegador só mostra "Conexão segura" quando essa verificação passa.\n\nO desktop tem compositor com rastreio de dano, fontes vetoriais, sombras, desfoque, áreas de trabalho, busca global e tema claro, escuro ou automático. Vêm na imagem Terminal, Editor, Arquivos, Imagens, Navegador (HTML, CSS, formulários, bloqueador de anúncios nativo), Tarefas, Ajustes e Calculadora. Apps WebAssembly rodam em sandbox com teto de memória, de instruções, de disco e permissões declaradas em manifesto.\n\nA engenharia é tratada como produto: a lógica pura vive em uma biblioteca no_std com forbid(unsafe_code), testada no host; todo bloco unsafe do kernel é justificado e imposto por lint; o que vem de fora (rede, disco, HTML, imagens, apps) passa por parsers com fuzzing; e BIOS e UEFI são conferidos pixel a pixel no QEMU a cada mudança de kernel. O projeto passou por uma auditoria completa de segurança e desempenho, com os achados corrigidos ou documentados.',
     category: 'system',
-    status: 'completed',
+    status: 'in-progress',
     featured: true,
-    order: 6,
+    order: 2,
     role: 'Criador e Engenheiro de Sistemas',
     thumbnail: {
-      url: '/assets/images/projects/system/project-osjeff/desktop.png',
-      alt: 'OSjeff — Desktop com janelas, dock e apps nativos',
+      url: '/assets/images/projects/system/project-kitsune/desktop-escuro.webp',
+      alt: 'Kitsune — Desktop escuro com terminal, calculadora e dock',
     },
     images: [
       {
-        url: '/assets/images/projects/system/project-osjeff/demo.gif',
-        alt: 'Demonstração do OSjeff em execução — animações de janelas e apps',
+        url: '/assets/images/projects/system/project-kitsune/demo.gif',
+        alt: 'Demonstração do Kitsune em execução: barra de tarefas, editor, busca, calculadora e troca de tema',
       },
       {
-        url: '/assets/images/projects/system/project-osjeff/desktop.png',
-        alt: 'Desktop do OSjeff com compositor, dock e wallpaper',
+        url: '/assets/images/projects/system/project-kitsune/desktop-escuro.webp',
+        alt: 'Desktop escuro com terminal, calculadora e dock',
       },
       {
-        url: '/assets/images/projects/system/project-osjeff/taskmanager.png',
-        alt: 'Gerenciador de Tarefas mostrando threads reais com CPU accounting',
+        url: '/assets/images/projects/system/project-kitsune/desktop-claro.webp',
+        alt: 'Desktop no tema claro',
+      },
+      {
+        url: '/assets/images/projects/system/project-kitsune/apps.webp',
+        alt: 'Lançador de apps organizado por categoria, com busca',
+      },
+      {
+        url: '/assets/images/projects/system/project-kitsune/busca.webp',
+        alt: 'Busca global de apps, arquivos e contas (Ctrl+Espaço)',
+      },
+      {
+        url: '/assets/images/projects/system/project-kitsune/arquivos.webp',
+        alt: 'Gerenciador de arquivos com barra lateral, pré-visualização e lixeira',
+      },
+      {
+        url: '/assets/images/projects/system/project-kitsune/navegador.webp',
+        alt: 'Navegador próprio com HTTPS verificado',
+      },
+      {
+        url: '/assets/images/projects/system/project-kitsune/tarefas.webp',
+        alt: 'Gerenciador de tarefas com CPU, memória, disco, rede e processos em tempo real',
+      },
+      {
+        url: '/assets/images/projects/system/project-kitsune/ajustes.webp',
+        alt: 'Ajustes de aparência, cor de destaque e notificações',
       },
     ],
     tags: [
       { id: 'rust', label: 'Rust', color: 'bg-orange-700' },
-      { id: 'assembly', label: 'Assembly x86_64', color: 'bg-gray-700' },
-      { id: 'bare-metal', label: 'Bare-Metal', color: 'bg-red-700' },
-      { id: 'qemu', label: 'QEMU', color: 'bg-purple-600' },
-      { id: 'no-std', label: 'no_std', color: 'bg-emerald-600' },
+      { id: 'bare-metal', label: 'Bare-Metal x86_64', color: 'bg-red-700' },
+      { id: 'wasm', label: 'WebAssembly', color: 'bg-purple-600' },
+      { id: 'tls', label: 'TLS 1.3', color: 'bg-emerald-600' },
+      { id: 'fuzzing', label: 'Fuzzing', color: 'bg-gray-700' },
     ],
     technologies: [
-      'Rust (nightly)',
+      'Rust (no_std)',
       'Assembly x86_64',
-      'Bootloader (BIOS/UEFI)',
-      'x86_64-unknown-none',
+      'BIOS + UEFI',
       'QEMU',
-      'Cargo Workspaces',
-      'LLVM',
+      'WebAssembly (sandbox com WASI parcial)',
+      'TLS 1.3 + X.509',
+      'OJFS v3 (journal + copy-on-write)',
+      'cargo-fuzz',
+      'Compositor com damage tracking',
     ],
-    githubUrl: 'https://github.com/Jeffinp/OSjeff',
+    githubUrl: 'https://github.com/Jeffinp/Kitsune',
     teamSize: 1,
-    endDate: '2025',
     challenges: [
-      'Scheduler preemptivo real: troca de contexto forçada no ISR do timer PIT (250Hz) com funções naked em Assembly salvando todos os registradores via iretq',
-      'Heap allocator thread-safe implementando GlobalAlloc para habilitar Vec/String/Box no kernel bare-metal sem libc, com free-list e coalescência',
-      'Compositor por damage tracking: redesenho apenas do retângulo afetado (O(janela)) ao invés da tela inteira, com double buffering em 1024×768 / 32 bits',
-      'Drivers de hardware do zero: teclado/mouse PS/2 por IRQ, disco ATA-PIO, NIC NE2000 com stack IPv4/ICMP e RTC, todos sobre IDT e PIC 8259 remapeado',
+      'Scheduler preemptivo a 250 Hz com pilhas de guarda: estouro de pilha mata só a thread, sem triple fault nem tela preta',
+      'Rede verificada de ponta a ponta: TLS 1.3 com cadeia, nome e assinatura checados contra 46 raízes embutidas, sem confiar em nada que não foi validado',
+      'Sistema de arquivos persistente e íntegro: journal, copy-on-write, CRC32 e fsck a cada boot, sem formatar o disco após erro de leitura',
+      'Plataforma de apps WebAssembly com sandbox: limites de memória, instruções, disco e arquivos, com permissões no manifesto',
+      'Superfície hostil sob controle: parsers sem unsafe, com tetos explícitos e fuzzing para tudo que chega de fora',
+      'Desktop fluido sem aceleração de GPU: compositor que desenha só o retângulo alterado e dorme quando nada muda',
     ],
     results: [
-      'SO bare-metal funcional bootando em PC real e QEMU, sem nenhuma dependência de Linux',
-      'Lógica pura isolada em biblioteca no_std testável no host com 152 testes e ~98% de cobertura',
-      '4 aplicativos nativos (Terminal, Editor, Gerenciador de Tarefas, Calculadora) com copy/paste e filesystem OJFS',
-      'Stack de rede própria respondendo ping (ARP gratuito + IPv4 + ICMP)',
+      'Boot de BIOS e UEFI até um desktop animado em português e inglês, em cerca de 4 s no QEMU sem KVM, numa imagem de ~9 MB com 13 apps',
+      'Mais de 3.000 testes automatizados, fuzzing e 100% dos blocos unsafe do kernel justificados e verificados por lint',
+      'Ocioso, o desktop usa 0% de CPU ocupada, com cerca de 2,2 MiB do heap de 64 MiB',
+      'Auditoria completa de segurança e desempenho: testes subiram de 189 para mais de 3.000 hoje, unsafe sem justificativa foi de 100 para 0 e a latência tecla→captura caiu de ~11 ms para ~0,4 ms',
+      'Código-fonte público para leitura no GitHub, com documentação de arquitetura, benchmarks reproduzíveis e modelo de segurança',
     ],
   },
 

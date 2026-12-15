@@ -1,12 +1,12 @@
 {
   "site": {
-    "description": "Full Stack Developer with 9+ years of experience in React, Next.js and Node.js."
+    "description": "Full Stack Developer with 9+ years of experience in .NET, Rust, Next.js and React Native."
   },
   "meta": {
     "title": "Jeferson Reis — Full Stack Developer",
-    "description": "Full Stack Developer with 9+ years of experience. Projects in React, Next.js, TypeScript and Node.js. Based in Camaçari, Brazil — working remotely.",
-    "ogDescription": "Full Stack Developer with 9+ years of experience in React, Next.js and Node.js.",
-    "keywords": "developer portfolio, full stack developer, react developer, next.js developer, typescript developer, web projects"
+    "description": "Full Stack Developer with 9+ years of experience. CTO at CareMatch, with projects in .NET, Rust, Next.js, React Native and TypeScript. Based in Camaçari, Brazil — working remotely.",
+    "ogDescription": "Full Stack Developer with 9+ years of experience in .NET, Rust, Next.js and React Native.",
+    "keywords": "developer portfolio, full stack developer, react developer, next.js developer, typescript developer, .net developer, rust developer, react native developer, web projects"
   },
   "seo": {
     "jobTitle": "Full-Stack Developer",
@@ -75,14 +75,14 @@
   "skills": {
     "subtitle": "Stack",
     "title": "Tools I use daily",
-    "description": "Technologies in my everyday workflow",
+    "description": "What I use day to day, with the current stack highlighted",
     "focusLabel": "current stack",
     "focusLegend": "Highlighted: the stack I actively work with today. The rest I've shipped with before and still keep in my toolbox."
   },
   "projects": {
     "subtitle": "Work",
     "title": "Selected projects",
-    "description": "A snapshot of what I've built recently",
+    "description": "Production products, systems written from scratch and AI automations",
     "all": "All",
     "empty": "No projects in this category.",
     "featured": "Featured",

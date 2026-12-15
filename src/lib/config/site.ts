@@ -15,7 +15,7 @@ const siteName =
   'Jeferson Reis | Desenvolvedor Full-Stack'
 const siteDescription =
   process.env['NEXT_PUBLIC_SITE_DESCRIPTION'] ||
-  'Desenvolvedor Full Stack com 9+ anos de experiência em React, Next.js e Node.js.'
+  'Desenvolvedor Full Stack com 9+ anos de experiência em .NET, Rust, Next.js e React Native.'
 const contactEmail =
   process.env['NEXT_PUBLIC_CONTACT_EMAIL'] ||
   'jefersonreisalmeida8356@gmail.com'

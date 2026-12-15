@@ -378,28 +378,37 @@
       "Docker cluster with master + replica on an isolated stormnet starting with a single command"
     ]
   },
-  "osjeff": {
-    "thumbnailAlt": "OSjeff — desktop with windows, dock and native apps",
+  "kitsune": {
+    "thumbnailAlt": "Kitsune — Dark desktop with terminal, calculator and dock",
     "imageAlts": [
-      "OSjeff running — window animations and apps",
-      "OSjeff desktop with compositor, dock and wallpaper",
-      "Task manager showing real threads with CPU accounting"
+      "Kitsune running: taskbar, editor, search, calculator and theme switch",
+      "Dark desktop with terminal, calculator and dock",
+      "Light theme desktop",
+      "App launcher organized by category, with search",
+      "Global search for apps, files and accounts (Ctrl+Space)",
+      "File manager with sidebar, preview and trash",
+      "Built-in browser with verified HTTPS",
+      "Task manager with CPU, memory, disk, network and processes in real time",
+      "Appearance, accent color and notification settings"
     ],
-    "title": "OSjeff",
-    "description": "x86_64 operating system written from scratch in Rust — bootloader, kernel, preemptive scheduler and its own GUI, with no Linux underneath",
-    "longDescription": "OSjeff is a bare-metal operating system for the x86_64 architecture, built from scratch in Rust nightly and Assembly, running with no dependency on Linux or any underlying OS — only the bootloader (BIOS/UEFI) and its own kernel.\n\nThe kernel implements a real preemptive scheduler: the context switch is forced inside the PIT timer handler at 250Hz, saving and restoring every register through naked Assembly functions (iretq) — a thread looping forever without yielding gives up the CPU only because the timer preempts it. Memory management uses a thread-safe heap allocator implementing Rust's GlobalAlloc trait, enabling Vec, String and Box inside the kernel without libc, with a free list and automatic coalescing of free blocks.\n\nThe graphics layer uses a compositor with damage tracking: instead of redrawing the whole screen every frame, it caches the static layer (wallpaper + idle windows), computes the damage rectangle and blits only the affected region to VRAM — cost O(window), not O(screen). It renders at 1024×768 in 32-bit color with double buffering.\n\nThe system ships its own drivers (PS/2 keyboard and mouse over IRQ, ATA-PIO disk, NE2000 NIC with an IPv4/ICMP stack that answers ping, RTC), the OJFS filesystem for saving/loading files, copy/paste between apps and 4 native applications (Terminal, text editor, task manager and calculator). All pure logic (parser, editor, window geometry, heap, filesystem) lives in a no_std library testable on the host, with 152 tests and ~98% coverage.",
+    "title": "Kitsune — Operating System",
+    "description": "x86_64 operating system written from scratch in Rust: from firmware to an animated desktop, with an HTTPS browser, sandboxed WebAssembly apps and over 3,000 tests",
+    "longDescription": "Kitsune is a complete operating system written from scratch, without a single line borrowed from another system. It boots straight from BIOS or UEFI into an animated desktop, in Portuguese and English, and stays quiet when nobody is using it: when idle the compositor sleeps and the CPU is free. The whole image, with 13 apps, is around 9 MB.\n\nThe kernel has a 250 Hz preemptive scheduler, guard-page stacks (a failing thread dies alone without taking the machine down), its own heap, and an error screen that says what happened instead of hanging. The file system, OJFS v3, uses a metadata journal, copy-on-write data, CRC32 and an fsck on every boot. Networking goes from virtio-net up to TLS 1.3 with chain, server-name and signature verification against built-in roots, and the browser only shows \"Secure connection\" when that verification passes.\n\nThe desktop has a damage-tracking compositor, vector fonts, shadows, blur, workspaces, global search and a light, dark or automatic theme. The image ships with Terminal, Editor, Files, Images, Browser (HTML, CSS, forms, a native ad blocker), Tasks, Settings and Calculator. WebAssembly apps run in a sandbox with caps on memory, instructions and disk, and permissions declared in a manifest.\n\nEngineering is treated as a product: the pure logic lives in a no_std library with forbid(unsafe_code), tested on the host; every unsafe block in the kernel is justified and enforced by lint; anything that comes from outside (network, disk, HTML, images, apps) goes through fuzzed parsers; and BIOS and UEFI are compared pixel by pixel in QEMU on every kernel change. The project went through a full security and performance audit, with findings fixed or documented.",
     "role": "Creator and Systems Engineer",
     "challenges": [
-      "A real preemptive scheduler: context switch forced inside the PIT timer ISR (250Hz) with naked Assembly functions saving every register through iretq",
-      "Thread-safe heap allocator implementing GlobalAlloc to enable Vec/String/Box in a bare-metal kernel without libc, with a free list and coalescing",
-      "Damage-tracking compositor: redrawing only the affected rectangle (O(window)) instead of the whole screen, with double buffering at 1024×768 / 32-bit",
-      "Hardware drivers from scratch: PS/2 keyboard/mouse over IRQ, ATA-PIO disk, NE2000 NIC with an IPv4/ICMP stack and RTC, all on top of the IDT and a remapped 8259 PIC"
+      "Preemptive scheduler at 250 Hz with guard-page stacks: a stack overflow kills only the thread, with no triple fault or black screen",
+      "End-to-end verified networking: TLS 1.3 with chain, name and signature checked against 46 built-in roots, trusting nothing that was not validated",
+      "Persistent, intact file system: journal, copy-on-write, CRC32 and fsck on every boot, never formatting the disk after a read error",
+      "WebAssembly app platform with a sandbox: limits on memory, instructions, disk and files, with permissions in the manifest",
+      "A hostile attack surface under control: unsafe-free parsers with explicit ceilings and fuzzing for everything that comes from outside",
+      "A fluid desktop without GPU acceleration: a compositor that redraws only the changed rectangle and sleeps when nothing changes"
     ],
     "results": [
-      "A working bare-metal OS booting on real hardware and QEMU, with no Linux dependency whatsoever",
-      "Pure logic isolated in a no_std library testable on the host with 152 tests and ~98% coverage",
-      "4 native applications (Terminal, editor, task manager, calculator) with copy/paste and the OJFS filesystem",
-      "A custom network stack answering ping (gratuitous ARP + IPv4 + ICMP)"
+      "BIOS and UEFI boot into an animated desktop in Portuguese and English, in about 4 s on QEMU without KVM, in a ~9 MB image with 13 apps",
+      "Over 3,000 automated tests, fuzzing, and 100% of the kernel's unsafe blocks justified and checked by lint",
+      "When idle, the desktop uses 0% busy CPU and about 2.2 MiB of the 64 MiB heap",
+      "A full security and performance audit: tests grew from 189 to over 3,000 today, unjustified unsafe went from 100 to 0 and key-to-capture latency dropped from ~11 ms to ~0.4 ms",
+      "Public source code on GitHub, with architecture docs, reproducible benchmarks and a security model"
     ]
   },
   "tribuna": {
