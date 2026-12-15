@@ -161,6 +161,7 @@ export function HeroSection() {
                   height={380}
                   className="h-[320px] w-[250px] object-cover object-[center_12%] sm:h-[400px] sm:w-[310px]"
                   priority
+                  fetchPriority="high"
                 />
                 {/* shine reflection that moves with tilt — decorativo */}
                 <motion.div

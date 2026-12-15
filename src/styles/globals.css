@@ -344,8 +344,9 @@ textarea:disabled,
 .hero-stagger > *:nth-child(1) {
   animation-delay: 0s;
 }
+/* A foto é o elemento do LCP: não pode nascer com opacity 0 (custava ~0,7 s no mobile). */
 .hero-stagger > *:nth-child(2) {
-  animation-delay: 0.08s;
+  animation: none;
 }
 .hero-stagger > *:nth-child(3) {
   animation-delay: 0.16s;
