@@ -11,12 +11,27 @@ import { ThemeProvider, LenisProvider } from '@/components/providers'
 import { Analytics } from '@/components/analytics'
 import { WhatsAppFloatingButton } from '@/components/widgets'
 import { locales } from '@/lib/i18n'
+import { siteConfig } from '@/lib/config/site'
 import type { Locale } from '@/types'
 import '@/styles/globals.css'
 
 const ICON_BASE = '/assets/icon'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  authors: [{ name: 'Jeferson Reis Almeida', url: siteConfig.url }],
+  creator: 'Jeferson Reis Almeida',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   icons: {
     icon: [
       {

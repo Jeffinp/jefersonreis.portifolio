@@ -1,6 +1,3 @@
-'use client'
-
-import Script from 'next/script'
 import { useLocale, useTranslations } from 'next-intl'
 import { siteConfig } from '@/lib/config/site'
 
@@ -17,16 +14,44 @@ export function SchemaOrg({ type = 'person' }: SchemaOrgProps) {
   const schemas = {
     person: {
       '@context': 'https://schema.org',
-      '@type': 'Person',
-      name: 'Jeferson Reis Almeida',
-      url: siteUrl,
-      jobTitle: tSeo('jobTitle'),
-      description: t('ogDescription'),
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Camaçari',
-        addressRegion: 'BA',
-        addressCountry: 'BR',
+      '@type': 'ProfilePage',
+      '@id': `${siteUrl}/${locale}/empresa#profile`,
+      url: `${siteUrl}/${locale}/empresa`,
+      inLanguage: locale,
+      name: t('title'),
+      description: t('description'),
+      mainEntity: {
+        '@type': 'Person',
+        '@id': `${siteUrl}/#jeferson-reis`,
+        name: 'Jeferson Reis Almeida',
+        alternateName: 'Jeferson Reis',
+        url: siteUrl,
+        image: `${siteUrl}/assets/images/me/profile-v2.png`,
+        jobTitle: tSeo('jobTitle'),
+        description: t('ogDescription'),
+        email: siteConfig.contactEmail,
+        knowsAbout: [
+          '.NET',
+          'C#',
+          'Rust',
+          'Next.js',
+          'React',
+          'React Native',
+          'TypeScript',
+          'PostgreSQL',
+          'WebAssembly',
+        ],
+        sameAs: [
+          siteConfig.social.github,
+          siteConfig.social.instagram,
+          'https://github.com/Jeffinp/Kitsune',
+        ],
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Camaçari',
+          addressRegion: 'BA',
+          addressCountry: 'BR',
+        },
       },
     },
     website: {
@@ -54,12 +79,13 @@ export function SchemaOrg({ type = 'person' }: SchemaOrgProps) {
   const schema = schemas[type]
 
   return (
-    <Script
+    <script
       id={`schema-${type}`}
       type="application/ld+json"
-      strategy="afterInteractive"
-    >
-      {JSON.stringify(schema)}
-    </Script>
+      // Escapa "<" para que o conteúdo nunca feche a tag <script>
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(schema).replace(/</g, '\u003c'),
+      }}
+    />
   )
 }

@@ -27,6 +27,6 @@ export const config = {
     // - Imagens (_next/image)
     // - Assets (images, fonts, etc.)
     // - Favicon, robots, etc.
-    '/((?!api|_next/static|_next/image|assets|favicon.ico|robots.txt|sitemap.xml).*)',
+    '/((?!api|_next/static|_next/image|assets|favicon.ico|robots.txt|sitemap.xml|llms.txt|opengraph-image).*)',
   ],
 }

@@ -1,7 +1,8 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import type { Metadata } from 'next'
 import { Header, Footer } from '@/components/layout'
-import { SchemaOrg } from '@/components/seo'
+import { siteConfig } from '@/lib/config/site'
+import { SchemaOrg, ProjectIndex, ProjectsSchema } from '@/components/seo'
 import { HeroSection } from './_components/hero-section'
 import { SkillsSection } from './_components/skills-section'
 import { ProjectsSection } from './_components/projects-section'
@@ -25,10 +26,27 @@ export async function generateMetadata({
     keywords: t('keywords')
       .split(',')
       .map((keyword) => keyword.trim()),
+    alternates: {
+      canonical: `/${locale}/empresa`,
+      languages: {
+        'pt-BR': '/pt/empresa',
+        en: '/en/empresa',
+        'x-default': '/pt/empresa',
+      },
+    },
     openGraph: {
       title: t('title'),
       description: t('ogDescription'),
       type: 'profile',
+      url: `/${locale}/empresa`,
+      siteName: siteConfig.name,
+      locale: locale === 'en' ? 'en_US' : 'pt_BR',
+      alternateLocale: locale === 'en' ? ['pt_BR'] : ['en_US'],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: t('title'),
+      description: t('ogDescription'),
     },
   }
 }
@@ -40,11 +58,13 @@ export default async function EmpresaPage({ params }: EmpresaPageProps) {
   return (
     <>
       <SchemaOrg type="person" />
+      <ProjectsSchema locale={locale} />
       <Header />
       <main id="main" className="min-h-screen">
         <HeroSection />
         <SkillsSection />
         <ProjectsSection />
+        <ProjectIndex locale={locale} />
         <TestimonialsSection />
         <ContactSection />
       </main>

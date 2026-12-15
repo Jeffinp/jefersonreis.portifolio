@@ -1,26 +1,26 @@
 import { MetadataRoute } from 'next'
 import { siteConfig } from '@/lib/config/site'
 
+// `/pt` e `/en` apenas redirecionam para `/empresa`: não entram no sitemap
+// (URL que redireciona é ruído para o crawler).
+const LOCALES = [
+  { code: 'pt', hreflang: 'pt-BR' },
+  { code: 'en', hreflang: 'en' },
+] as const
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = siteConfig.url
+  const url = (code: string) => `${siteConfig.url}/${code}/empresa`
 
-  const routes = ['', '/empresa']
-
-  const locales = ['pt', 'en']
-
-  const urls: MetadataRoute.Sitemap = []
-
-  // Add all route/locale combinations
-  for (const route of routes) {
-    for (const locale of locales) {
-      urls.push({
-        url: `${siteUrl}/${locale}${route}`,
-        lastModified: new Date(),
-        changeFrequency: 'weekly',
-        priority: route === '' ? 1.0 : 0.8,
-      })
-    }
+  const languages = {
+    ...Object.fromEntries(LOCALES.map((l) => [l.hreflang, url(l.code)])),
+    'x-default': url('pt'),
   }
 
-  return urls
+  return LOCALES.map((l) => ({
+    url: url(l.code),
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 1,
+    alternates: { languages },
+  }))
 }

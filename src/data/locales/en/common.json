@@ -86,6 +86,8 @@
     "all": "All",
     "empty": "No projects in this category.",
     "featured": "Featured",
+    "indexTitle": "Full project list",
+    "categories": {"web": "Web", "mobile": "Mobile", "system": "Systems"},
     "noImage": "No image available",
     "modal": {
       "technologies": "Technologies",
