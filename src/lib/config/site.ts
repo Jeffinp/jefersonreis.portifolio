@@ -24,10 +24,6 @@ const whatsappDisplay =
   process.env['NEXT_PUBLIC_WHATSAPP_NUMBER'] || '+55 (71) 98439-3235'
 const whatsappDial = sanitizePhoneNumber(whatsappDisplay) || '5571984393235'
 
-const discordInvite =
-  process.env['NEXT_PUBLIC_DISCORD_INVITE'] ||
-  'https://discord.gg/563186981962776577'
-
 export const siteConfig = {
   url: normalizedSiteUrl,
   rawUrl: rawSiteUrl,
@@ -43,11 +39,7 @@ export const siteConfig = {
     github: ensureProtocol(
       process.env['NEXT_PUBLIC_GITHUB_URL'] || 'https://github.com/jeffinp'
     ),
-    // Fixo de propósito: a variável de ambiente no host mantinha o perfil antigo (invadido).
-    linkedin: 'https://linkedin.com/in/jeferson-reis-595989437',
-    discord: discordInvite,
     instagram: 'https://instagram.com/jefersonreis.dev',
-    twitter: 'https://twitter.com/jefersonreis',
   },
 }
 

@@ -155,7 +155,7 @@ export function HeroSection() {
 
               <div className="relative overflow-hidden rounded-3xl border border-white/10 shadow-2xl">
                 <Image
-                  src="/assets/images/me/IMG_0126.png"
+                  src="/assets/images/me/profile-v2.png"
                   alt={t('name')}
                   width={300}
                   height={380}

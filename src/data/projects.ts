@@ -21,9 +21,18 @@ export const projects: Project[] = [
     category: 'web',
     status: 'in-progress',
     featured: true,
-    order: 1,
+    order: 2,
     role: 'Desenvolvedor Full Stack',
-    images: [],
+    thumbnail: {
+      url: '/assets/images/projects/web/project-uniagenda/login.webp',
+      alt: 'UniAgenda — Tela de login da plataforma web',
+    },
+    images: [
+      {
+        url: '/assets/images/projects/web/project-uniagenda/login.webp',
+        alt: 'Tela de login da plataforma web do UniAgenda',
+      },
+    ],
     tags: [
       { id: 'react19', label: 'React 19', color: 'bg-blue-500' },
       { id: 'javascript', label: 'JavaScript', color: 'bg-yellow-500' },
@@ -71,7 +80,7 @@ export const projects: Project[] = [
     category: 'system',
     status: 'in-progress',
     featured: true,
-    order: 2,
+    order: 3,
     role: 'Arquiteto e Desenvolvedor Backend',
     images: [],
     tags: [
@@ -126,9 +135,32 @@ export const projects: Project[] = [
     category: 'mobile',
     status: 'in-progress',
     featured: true,
-    order: 3,
+    order: 4,
     role: 'Desenvolvedor Mobile',
-    images: [],
+    liveUrl:
+      'https://play.google.com/store/apps/details?id=br.com.agendauni.app',
+    thumbnail: {
+      url: '/assets/images/projects/mobile/project-uniagenda-mobile/lista.webp',
+      alt: 'UniAgenda — Lista de eventos no app mobile',
+    },
+    images: [
+      {
+        url: '/assets/images/projects/mobile/project-uniagenda-mobile/lista.webp',
+        alt: 'Lista de eventos agrupados por data',
+      },
+      {
+        url: '/assets/images/projects/mobile/project-uniagenda-mobile/calendario.webp',
+        alt: 'Calendário mensal com dias que têm eventos destacados',
+      },
+      {
+        url: '/assets/images/projects/mobile/project-uniagenda-mobile/calendario-inclinado.webp',
+        alt: 'Calendário de outubro com marcadores por categoria',
+      },
+      {
+        url: '/assets/images/projects/mobile/project-uniagenda-mobile/evento.webp',
+        alt: 'Detalhe dos eventos do dia com opção de marcar como visto',
+      },
+    ],
     tags: [
       { id: 'react-native', label: 'React Native', color: 'bg-blue-500' },
       { id: 'expo', label: 'Expo SDK 57', color: 'bg-gray-800' },
@@ -476,9 +508,9 @@ export const projects: Project[] = [
     slug: 'portfolio',
     title: 'Portfolio Pessoal',
     description:
-      'Portfolio pessoal com Next.js 16.1, React 19.2, TypeScript 5 e arquitetura de componentes moderna',
+      'Portfolio pessoal com Next.js 16.2, React 19.2, TypeScript 6 e arquitetura de componentes moderna',
     longDescription:
-      'Portfolio moderno construído com stack atual: Next.js 16.1.6 (App Router), React 19.2, TypeScript 5 e Tailwind CSS v4. O projeto utiliza next-intl para internacionalização (PT/EN), Radix UI para primitives acessíveis, Framer Motion para animações, Embla Carousel para componentes interativos, validação com React Hook Form + Zod e organização de estilos com tailwind-merge e class-variance-authority.',
+      'Portfolio moderno construído com stack atual: Next.js 16.2 (App Router), React 19.2, TypeScript 6 e Tailwind CSS v4. O projeto utiliza next-intl para internacionalização (PT/EN), Radix UI para primitives acessíveis, Framer Motion para animações, Embla Carousel para componentes interativos, validação com React Hook Form + Zod e organização de estilos com tailwind-merge e class-variance-authority.',
     category: 'web',
     status: 'in-progress',
     featured: false,
@@ -493,18 +525,18 @@ export const projects: Project[] = [
       },
     ],
     tags: [
-      { id: 'nextjs', label: 'Next.js 16.1', color: 'bg-blue-600' },
+      { id: 'nextjs', label: 'Next.js 16.2', color: 'bg-blue-600' },
       { id: 'react', label: 'React 19.2', color: 'bg-cyan-600' },
       { id: 'typescript', label: 'TypeScript', color: 'bg-blue-700' },
       { id: 'tailwind', label: 'Tailwind CSS 4', color: 'bg-sky-500' },
       { id: 'i18n', label: 'i18n', color: 'bg-emerald-600' },
     ],
     technologies: [
-      'Next.js 16.1.6',
+      'Next.js 16.2',
       'React 19.2',
-      'TypeScript 5',
+      'TypeScript 6',
       'Tailwind CSS 4',
-      'next-intl 4.5',
+      'next-intl 4',
       'Radix UI',
       'Framer Motion',
       'Embla Carousel',
@@ -876,7 +908,7 @@ export const projects: Project[] = [
     category: 'mobile',
     status: 'in-progress',
     featured: true,
-    order: 4,
+    order: 1,
     role: 'CTO & Co-Founder',
     client: 'CareMatch',
     liveUrl: 'https://www.carematch.com.br/',
@@ -1038,7 +1070,16 @@ export const projects: Project[] = [
     order: 14,
     role: 'CTO & Co-Founder',
     client: 'CareMatch',
-    images: [],
+    thumbnail: {
+      url: '/assets/images/projects/web/project-carematch-admin/dashboard.webp',
+      alt: 'CareMatch Admin — Dashboard operacional',
+    },
+    images: [
+      {
+        url: '/assets/images/projects/web/project-carematch-admin/dashboard.webp',
+        alt: 'Dashboard operacional com KPIs, aprovações pendentes e status da plataforma',
+      },
+    ],
     tags: [
       { id: 'react', label: 'React 19', color: 'bg-blue-500' },
       { id: 'refine', label: 'Refine 5', color: 'bg-indigo-600' },
@@ -1091,7 +1132,21 @@ export const projects: Project[] = [
     order: 18,
     client: 'Ágata Martins',
     role: 'Desenvolvedor Full Stack e Designer',
-    images: [],
+    liveUrl: 'https://agatamartins.adv.br',
+    thumbnail: {
+      url: '/assets/images/projects/web/project-agata/divorcio.webp',
+      alt: 'Ágata Martins Advocacia — Página de divórcio extrajudicial',
+    },
+    images: [
+      {
+        url: '/assets/images/projects/web/project-agata/divorcio.webp',
+        alt: 'Página de divórcio extrajudicial online',
+      },
+      {
+        url: '/assets/images/projects/web/project-agata/home.webp',
+        alt: 'Home do site institucional da Ágata Martins Advocacia',
+      },
+    ],
     tags: [
       { id: 'nextjs', label: 'Next.js 15', color: 'bg-black' },
       { id: 'react', label: 'React 19', color: 'bg-blue-500' },
@@ -1511,6 +1566,320 @@ export const projects: Project[] = [
       'Classificação em 10 status com GPT-4o-mini e transcrição de áudios via Whisper',
       'Workflows paralelos resilientes: timeout, confirmação pós-call, health check e monitor de conexões',
       'Detecção proativa de falhas silenciosas evitando perda de leads',
+    ],
+  },
+
+  // ==========================================
+  // REAL-TIME COMMUNICATION — BRASA
+  // ==========================================
+
+  {
+    id: 'brasa',
+    slug: 'brasa',
+    title: 'Brasa — Comunicação em Tempo Real',
+    description:
+      'Plataforma de chat e voz em tempo real com clientes nativos em Rust (desktop e mobile), API .NET 10, gateway WebSocket em Rust e mídia via LiveKit',
+    longDescription:
+      'A Brasa é uma plataforma de comunicação em tempo real — servidores, canais, mensagens diretas, voz, câmera e compartilhamento de tela — pensada para ser leve, segura e nativa, em vez de mais um app web empacotado. A interface está disponível em sete idiomas.\n\nOs clientes são nativos: o desktop usa Rust com iced (renderização por software ou GPU) e o mobile usa Rust com Slint, começando por Android. A meta de engenharia é um cliente que ocupe de 20 a 40 MB de RAM em modo leve ocioso.\n\nNo servidor, uma API em C# / ASP.NET Core (.NET 10) cuida de REST, autenticação, regras de negócio e cobrança, enquanto um gateway em Rust (axum + tokio) cuida só do transporte WebSocket em tempo real. API e gateway conversam por NATS, a persistência é PostgreSQL 18 e a mídia (voz, câmera e tela) passa por um SFU LiveKit com WebRTC nativo. Plugins oficiais rodam em WebAssembly, isolados do núcleo.\n\nO contrato entre as linguagens é verificado: os mesmos arquivos JSON de contrato são validados por testes em C# e em Rust, de modo que API, gateway e clientes não divergem sem a suíte quebrar. O servidor sobe inteiro com um docker compose, e o CI cobre testes unitários, de integração, e2e e clippy com warnings como erro.',
+    category: 'system',
+    status: 'in-progress',
+    featured: true,
+    order: 5.5,
+    role: 'Criador e Arquiteto',
+    thumbnail: {
+      url: '/assets/images/projects/system/project-brasa/app-chat.webp',
+      alt: 'Brasa — Cliente desktop com conversa, mensagem fixada e reações',
+    },
+    images: [
+      {
+        url: '/assets/images/projects/system/project-brasa/app-chat.webp',
+        alt: 'Cliente desktop nativo com conversas, mensagem fixada e reações',
+      },
+      {
+        url: '/assets/images/projects/system/project-brasa/app-menu.webp',
+        alt: 'Menu de ações da mensagem: reagir, responder, fixar e encaminhar',
+      },
+      {
+        url: '/assets/images/projects/system/project-brasa/site.webp',
+        alt: 'Site de apresentação e download da Brasa',
+      },
+    ],
+    tags: [
+      { id: 'rust', label: 'Rust', color: 'bg-orange-700' },
+      { id: 'dotnet', label: '.NET 10', color: 'bg-violet-700' },
+      { id: 'webrtc', label: 'WebRTC / LiveKit', color: 'bg-pink-600' },
+      { id: 'websocket', label: 'WebSocket', color: 'bg-emerald-600' },
+      { id: 'postgresql', label: 'PostgreSQL 18', color: 'bg-blue-700' },
+    ],
+    technologies: [
+      'Rust (iced, Slint, axum, tokio)',
+      'C# / ASP.NET Core (.NET 10)',
+      'PostgreSQL 18',
+      'NATS',
+      'LiveKit (SFU) + WebRTC',
+      'WebAssembly (plugins)',
+      'Next.js (site estático)',
+      'Docker Compose',
+    ],
+    teamSize: 1,
+    startDate: '2026',
+    challenges: [
+      'Cliente desktop nativo em Rust com meta de 20–40 MB de RAM em modo leve ocioso',
+      'Gateway WebSocket separado da API: transporte em Rust, regras de negócio em .NET, ligados por NATS sem acoplar as duas stacks',
+      'Voz, câmera e compartilhamento de tela via SFU LiveKit e WebRTC nativo, com a chave administrativa do serviço de mídia nunca exposta ao cliente',
+      'Contrato único entre C# e Rust: JSON de contrato validado pelas duas suítes para impedir divergência silenciosa de protocolo',
+      'Plugins em WebAssembly com isolamento do núcleo e interface em sete idiomas mantida por scripts de i18n',
+    ],
+    results: [
+      'Clientes nativos de desktop e Android a partir do mesmo ecossistema Rust, com servidor completo subindo em um único docker compose',
+      'Latência de mensagem de ~15 ms medida em localhost (uma amostra, a ser reconfirmada em produção)',
+      'Suíte de testes em três níveis (unitário, contrato e ponta a ponta) com clippy sem warnings no CI',
+      'Documentação técnica organizada por assunto, com medições de desempenho registradas',
+    ],
+  },
+
+  // ==========================================
+  // AI MOBILE — CRIE VOCÊ
+  // ==========================================
+
+  {
+    id: 'crie-voce',
+    slug: 'crie-voce',
+    title: 'Crie Você — Artes com IA',
+    description:
+      'App mobile que transforma a foto de um produto em arte de divulgação com Claude + gpt-image — Expo SDK 56, Supabase e Edge Functions',
+    longDescription:
+      'O Crie Você é um app mobile para pequenos empreendedores 50+ que transforma a foto de um produto em uma arte profissional de divulgação (Feed, Stories e WhatsApp) em segundos, aplicando a identidade visual do negócio. A interface foi desenhada para esse público: botões grandes, fluxo linear e linguagem simples.\n\nA geração usa duas IAs com papéis separados: o Claude atua como diretor de arte, lendo o perfil do negócio (nicho, cores, logo) e escrevendo o prompt ideal; o gpt-image-1.5 recebe a foto real do produto mais esse prompt e compõe a arte final com texto e preço. Quando o usuário não aprova, descreve o ajuste em português e a arte é refinada de forma iterativa a partir da versão atual. Uma Consultora IA sugere diariamente uma ideia conectada ao nicho e ao dia da semana.\n\nAs chaves das duas APIs nunca vão no app: toda chamada secreta roda em Supabase Edge Functions (Deno), com Auth, Postgres com RLS e Storage no mesmo backend. O app é Expo SDK 56 com expo-router e TypeScript estrito, e o build sai pelo EAS.',
+    category: 'mobile',
+    status: 'in-progress',
+    featured: true,
+    order: 9.5,
+    role: 'Arquiteto e Desenvolvedor Full Stack',
+    images: [],
+    tags: [
+      { id: 'expo', label: 'Expo SDK 56', color: 'bg-gray-800' },
+      { id: 'typescript', label: 'TypeScript', color: 'bg-blue-600' },
+      { id: 'supabase', label: 'Supabase', color: 'bg-emerald-600' },
+      { id: 'claude', label: 'Claude', color: 'bg-orange-600' },
+      { id: 'openai', label: 'gpt-image', color: 'bg-purple-700' },
+    ],
+    technologies: [
+      'Expo SDK 56',
+      'React Native 0.85',
+      'TypeScript (strict)',
+      'expo-router',
+      'Supabase (Auth, Postgres + RLS, Storage)',
+      'Supabase Edge Functions (Deno)',
+      'Claude (Anthropic)',
+      'gpt-image-1.5 (OpenAI)',
+      'EAS Build',
+    ],
+    teamSize: 1,
+    startDate: '2026',
+    challenges: [
+      'Separar papéis entre as IAs: Claude como diretor de arte que escreve o prompt e gpt-image-1.5 como executor que edita a foto real do produto',
+      'Manter chaves secretas fora do bundle do app, concentrando toda chamada paga em Edge Functions com RLS no banco',
+      'Refino iterativo em linguagem natural: regenerar a partir da arte atual e do prompt anterior, sem recomeçar do zero',
+      'UX para público 50+: fluxo linear, botões grandes e vocabulário sem jargão',
+    ],
+    results: [
+      'Fluxo completo do cadastro do negócio à arte aprovada, com galeria, download e compartilhamento',
+      'Consultora IA diária que cria sugestões de arte por nicho e dia da semana com um toque',
+      'Backend único no Supabase (Auth, banco com RLS, Storage e Edge Functions) com custos de geração documentados',
+      'Pipeline de build e distribuição via EAS para Android e iOS',
+    ],
+  },
+
+  // ==========================================
+  // AI RESEARCH — ZYRA
+  // ==========================================
+
+  {
+    id: 'zyra',
+    slug: 'zyra',
+    title: 'Zyra — IA Cognitiva Local',
+    description:
+      'IA autônoma que raciocina sobre um grafo de conhecimento com fontes rastreáveis, sem LLM e 100% local em CPU — Python, SQLite e embeddings',
+    longDescription:
+      'A Zyra é uma IA cognitiva construída do zero com uma premissa oposta à dos LLMs: a inteligência vem da estrutura do conhecimento, não do tamanho do modelo. Ela não é um wrapper de LLM — o raciocínio é explícito e auditável, feito por código Python que percorre um grafo de entidades e relações tipadas, cada uma com peso e fonte.\n\nO sistema tem dois planos. O plano reativo responde (Input → Encoder → Reasoner → Composer → Output). O plano autônomo pensa sozinho em um tick de 30 segundos: ingere novos documentos de uma caixa de entrada, consome uma fila de pensamentos, detecta contradições no grafo e gera perguntas derivadas para resolvê-las. Toda afirmação pode ser rastreada até a fonte original, e a Zyra diz "não sei" quando não há evidência.\n\nO conhecimento fica em SQLite com embeddings, o que permite recuperação semântica rodando 100% local em CPU, sem API externa. Na versão atual (0.3, Deep Retrieval Stack) ela aprende em runtime a partir de PDFs e textos, e o comportamento é controlado por comandos como /teach, /inbox, /learn, /confidence e /sources.',
+    category: 'system',
+    status: 'in-progress',
+    featured: false,
+    order: 30,
+    role: 'Criador e Engenheiro',
+    images: [],
+    tags: [
+      { id: 'python', label: 'Python', color: 'bg-blue-700' },
+      {
+        id: 'knowledge-graph',
+        label: 'Grafo de Conhecimento',
+        color: 'bg-emerald-600',
+      },
+      { id: 'sqlite', label: 'SQLite', color: 'bg-sky-600' },
+      { id: 'embeddings', label: 'Embeddings', color: 'bg-purple-600' },
+    ],
+    technologies: [
+      'Python 3.11',
+      'SQLite',
+      'sentence-transformers (embeddings)',
+      'Grafo de conhecimento tipado',
+      'Loop autônomo em background',
+      'Testes automatizados',
+    ],
+    teamSize: 1,
+    startDate: '2026',
+    challenges: [
+      'Raciocínio explícito e auditável sobre grafo, sem pesos opacos: cada conclusão aponta para a fonte original',
+      'Loop autônomo que ingere conhecimento, detecta contradições e gera as próprias perguntas sem prompt humano',
+      'Recuperação semântica rodando 100% local em CPU, sem dependência de API externa',
+    ],
+    results: [
+      'IA funcional e local que aprende em runtime a partir de PDFs e textos',
+      'Detecção de contradições e opinião com nível de confiança e fontes citadas',
+      'Versão 0.3 com stack de recuperação profunda e base de testes automatizados',
+    ],
+  },
+
+  // ==========================================
+  // VOICE AI — IACALL
+  // ==========================================
+
+  {
+    id: 'iacall',
+    slug: 'iacall',
+    title: 'IAcall — Tradutor de Voz para Discord',
+    description:
+      'Bots em Rust que traduzem fala PT-BR ↔ EN em tempo real numa call do Discord, com legendas e kill-switch de custo',
+    longDescription:
+      'O IAcall traduz a fala de uma call do Discord em tempo real: o que você fala em português sai em inglês, e o que o outro fala em inglês sai em português, com legendas das duas direções em um canal de texto.\n\nA arquitetura usa dois bots no mesmo canal de voz, um por direção, cada um com sua própria sessão do modelo gpt-realtime-translate da OpenAI. Cada participante muta localmente o bot da língua que não quer ouvir — o mute local do Discord afeta só quem mutou, então não é preciso nenhuma lógica de roteamento por usuário.\n\nO projeto é um workspace Rust com dois crates: translator-core, que fala com a API de tradução (áudio 24 kHz mono PCM16), e discord-bot, que cuida da conexão de voz e dos comandos /join e /leave. Como a tradução em tempo real cobra por minuto, há um kill-switch (SESSION_MAX_MINUTES) que derruba as sessões após o limite, protegendo contra esquecer o bot ligado.',
+    category: 'system',
+    status: 'completed',
+    featured: false,
+    order: 31,
+    role: 'Criador e Desenvolvedor',
+    images: [],
+    tags: [
+      { id: 'rust', label: 'Rust', color: 'bg-orange-700' },
+      { id: 'discord', label: 'Discord', color: 'bg-indigo-600' },
+      { id: 'openai', label: 'OpenAI Realtime', color: 'bg-purple-700' },
+    ],
+    technologies: [
+      'Rust (Cargo Workspaces)',
+      'OpenAI gpt-realtime-translate',
+      'Discord Voice',
+      'Áudio PCM16 24 kHz',
+    ],
+    teamSize: 1,
+    endDate: '2026',
+    challenges: [
+      'Tradução bidirecional simultânea com duas sessões independentes (PT→EN e EN→PT) sem eco entre os bots',
+      'Roteamento de áudio resolvido pelo mute local do Discord, sem lógica por usuário no servidor',
+      'Controle de custo de uma API cobrada por minuto, com limite de sessão configurável',
+    ],
+    results: [
+      'Tradução de voz em tempo real em call do Discord com legendas nas duas direções',
+      'Workspace Rust com core de tradução isolado do bot, testável por exemplo com arquivo WAV',
+      'Kill-switch de custo evitando sessões esquecidas ligadas',
+    ],
+  },
+
+  // ==========================================
+  // GRAPHICS — BLACK HOLE
+  // ==========================================
+
+  {
+    id: 'black-hole-rs',
+    slug: 'black-hole-rs',
+    title: 'Black Hole RS',
+    description:
+      'Simulação em tempo real de um buraco negro de Schwarzschild com ray tracing de geodésicas na GPU — Rust, wgpu e WGSL',
+    longDescription:
+      'Simulação em tempo real de um buraco negro de Schwarzschild, escrita em Rust com wgpu. A luz é traçada na GPU por um compute shader em WGSL que integra geodésicas nulas com RK4 de passo adaptativo, produzindo lente gravitacional, disco de acreção com Doppler beaming e redshift gravitacional, fundo estelar distorcido e uma grade de curvatura baseada no paraboloide de Flamm.\n\nO código trabalha em unidades geométricas (G = c = 1, raio de Schwarzschild = 1): a deflexão é integrada a partir da aceleração a = −(3/2) h² r̂ / r⁴, o disco vai da órbita estável mais interna (3 r_s) até 12 r_s com temperatura proporcional a r^(−3/4), e o Doppler beaming segue (1 + v·cosθ)^(−3). A câmera orbita com o mouse, tem zoom por scroll e alterna entre qualidade alta e leve em tempo de execução. Inspirado em um projeto C++/OpenGL, aqui reescrito em Rust com backend gráfico escolhido pelo wgpu (Vulkan, DX12 ou Metal).',
+    category: 'system',
+    status: 'completed',
+    featured: false,
+    order: 32,
+    role: 'Criador',
+    thumbnail: {
+      url: '/assets/images/projects/system/project-black-hole-rs/main.webp',
+      alt: 'Black Hole RS — Buraco negro com disco de acreção e grade de curvatura',
+    },
+    images: [
+      {
+        url: '/assets/images/projects/system/project-black-hole-rs/main.webp',
+        alt: 'Simulação em tempo real com lente gravitacional, disco de acreção e grade de curvatura',
+      },
+    ],
+    tags: [
+      { id: 'rust', label: 'Rust', color: 'bg-orange-700' },
+      { id: 'wgpu', label: 'wgpu', color: 'bg-cyan-600' },
+      { id: 'wgsl', label: 'WGSL', color: 'bg-purple-600' },
+      { id: 'physics', label: 'Física', color: 'bg-emerald-600' },
+    ],
+    technologies: [
+      'Rust',
+      'wgpu (Vulkan / DX12 / Metal)',
+      'WGSL (compute shader)',
+      'Integração RK4 adaptativa',
+      'Relatividade geral (métrica de Schwarzschild)',
+    ],
+    teamSize: 1,
+    endDate: '2026',
+    challenges: [
+      'Integrar geodésicas nulas por pixel na GPU com RK4 de passo adaptativo proporcional a (r − r_s)',
+      'Doppler beaming e redshift gravitacional aplicados ao disco de acreção sem custo proibitivo em tempo real',
+      'Alternância de qualidade em tempo de execução para rodar em GPUs menos potentes',
+    ],
+    results: [
+      'Simulação interativa em tempo real com lente gravitacional e disco de acreção fisicamente motivados',
+      'Grade de curvatura (embedding de Flamm) sobreposta para visualizar a geometria do espaço-tempo',
+      'Código portátil entre Vulkan, DX12 e Metal graças ao wgpu, com testes via cargo test',
+    ],
+  },
+
+  // ==========================================
+  // PROGRAMMING LANGUAGE — VEX
+  // ==========================================
+
+  {
+    id: 'vex-lang',
+    slug: 'vex-lang',
+    title: 'Vex Lang',
+    description:
+      'Linguagem de programação de sistemas compilada via LLVM, com ownership sem borrow checker — lexer, parser, type checker e codegen em Rust',
+    longDescription:
+      'A Vex é uma linguagem de programação de sistemas em desenvolvimento ativo, com a ambição de ser rápida como C++, segura como Rust e legível como Python. Compila para binário nativo (Linux e Windows) via LLVM, sem coletor de lixo.\n\nO modelo de memória combina generational references (inspirado em Vale) com linear types opcionais (inspirado em Austral) para recursos críticos, evitando o custo cognitivo do borrow checker. Seguindo o princípio do Zig, não há fluxo de controle escondido: sem exceptions implícitas e sem alocações invisíveis.\n\nO compilador, escrito em Rust, já tem um MVP ponta a ponta: lexer (logos), parser escrito à mão com Pratt parsing, resolução de nomes com HIR, type checker bidirecional, MIR em forma de CFG e codegen LLVM com linker — `vex run examples/fib.vex` imprime 55. Faltam a análise de ownership, formatador, stdlib formal, LSP e benchmarks, todos mapeados no roadmap.',
+    category: 'system',
+    status: 'in-progress',
+    featured: false,
+    order: 33,
+    role: 'Criador e Engenheiro de Compiladores',
+    images: [],
+    tags: [
+      { id: 'rust', label: 'Rust', color: 'bg-orange-700' },
+      { id: 'llvm', label: 'LLVM', color: 'bg-red-700' },
+      { id: 'compiler', label: 'Compilador', color: 'bg-emerald-600' },
+    ],
+    technologies: [
+      'Rust',
+      'LLVM 17',
+      'logos (lexer)',
+      'Parser Pratt escrito à mão',
+      'Type checker bidirecional',
+      'MIR (CFG)',
+    ],
+    githubUrl: 'https://github.com/Jeffinp/vex',
+    teamSize: 1,
+    startDate: '2026',
+    challenges: [
+      'Modelo de ownership híbrido (generational references + linear types) sem a rigidez do borrow checker',
+      'Type checker bidirecional com inferência local e mensagens de erro claras',
+      'Pipeline completo de compilação: lexer → parser → HIR → MIR → LLVM → binário nativo',
+    ],
+    results: [
+      'MVP ponta a ponta executando programas reais (recursão, structs, métodos e arrays)',
+      'Compilação nativa para Linux e Windows via LLVM',
+      'Código aberto sob licença MIT, com documentação de design e roadmap por fases',
     ],
   },
 ]

@@ -9,10 +9,7 @@ import {
 import { notFound } from 'next/navigation'
 import { ThemeProvider, LenisProvider } from '@/components/providers'
 import { Analytics } from '@/components/analytics'
-import {
-  WhatsAppFloatingButton,
-  DiscordFloatingButton,
-} from '@/components/widgets'
+import { WhatsAppFloatingButton } from '@/components/widgets'
 import { locales } from '@/lib/i18n'
 import type { Locale } from '@/types'
 import '@/styles/globals.css'
@@ -125,7 +122,6 @@ export default async function LocaleLayout({
               {children}
               {/* Dentro do provider: os widgets consomem traduções */}
               <WhatsAppFloatingButton />
-              <DiscordFloatingButton />
             </NextIntlClientProvider>
           </LenisProvider>
         </ThemeProvider>

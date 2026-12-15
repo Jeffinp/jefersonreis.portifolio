@@ -2,14 +2,7 @@
 
 import Link from 'next/link'
 import { Mail } from 'lucide-react'
-import {
-  FaWhatsapp,
-  FaDiscord,
-  FaTwitter,
-  FaGithub,
-  FaLinkedin,
-  FaInstagram,
-} from 'react-icons/fa'
+import { FaWhatsapp, FaGithub, FaInstagram } from 'react-icons/fa'
 import { useTranslations } from 'next-intl'
 import { siteConfig } from '@/lib/config/site'
 
@@ -20,29 +13,14 @@ const socialLinks = [
     icon: FaGithub,
   },
   {
-    name: 'LinkedIn',
-    href: siteConfig.social.linkedin,
-    icon: FaLinkedin,
-  },
-  {
     name: 'Instagram',
     href: siteConfig.social.instagram,
     icon: FaInstagram,
   },
   {
-    name: 'Twitter',
-    href: siteConfig.social.twitter,
-    icon: FaTwitter,
-  },
-  {
     name: 'WhatsApp',
     href: siteConfig.whatsapp.link,
     icon: FaWhatsapp,
-  },
-  {
-    name: 'Discord',
-    href: siteConfig.social.discord,
-    icon: FaDiscord,
   },
   {
     name: 'Email',
@@ -153,8 +131,7 @@ export function Footer() {
         {/* Bottom */}
         <div className="border-border text-muted-foreground mt-10 border-t pt-6 text-center text-sm">
           <p>
-            © {currentYear} {siteConfig.name}.{' '}
-            {t('rights')}
+            © {currentYear} {siteConfig.name}. {t('rights')}
           </p>
         </div>
       </div>

@@ -108,7 +108,6 @@ export const skills: Skill[] = [
     name: 'Java',
     category: 'backend',
     level: 'advanced',
-    focus: true,
   },
   {
     id: 'rust',
@@ -140,6 +139,7 @@ export const skills: Skill[] = [
     category: 'backend',
     level: 'advanced',
     icon: '/assets/images/skills/python.svg',
+    focus: true,
   },
   {
     id: 'fastapi',
@@ -147,6 +147,7 @@ export const skills: Skill[] = [
     category: 'backend',
     level: 'advanced',
     icon: '/assets/images/skills/fastapi.svg',
+    focus: true,
   },
   {
     id: 'go',
@@ -154,6 +155,7 @@ export const skills: Skill[] = [
     category: 'backend',
     level: 'intermediate',
     icon: '/assets/images/skills/go.svg',
+    focus: true,
   },
   {
     id: 'cpp',
@@ -180,19 +182,24 @@ export const skills: Skill[] = [
     focus: true,
   },
   {
+    id: 'expo',
+    name: 'Expo',
+    category: 'mobile',
+    level: 'advanced',
+    focus: true,
+  },
+  {
     id: 'kotlin',
     name: 'Kotlin',
     category: 'mobile',
     level: 'advanced',
     icon: '/assets/images/skills/kotlin.svg',
-    focus: true,
   },
   {
     id: 'swift',
     name: 'Swift',
     category: 'mobile',
     level: 'intermediate',
-    focus: true,
   },
   {
     id: 'flutter',
@@ -235,6 +242,12 @@ export const skills: Skill[] = [
     focus: true,
   },
   {
+    id: 'timescaledb',
+    name: 'TimescaleDB',
+    category: 'database',
+    level: 'intermediate',
+  },
+  {
     id: 'mysql',
     name: 'MySQL',
     category: 'database',
@@ -254,6 +267,7 @@ export const skills: Skill[] = [
     category: 'database',
     level: 'advanced',
     icon: '/assets/images/skills/supabase.svg',
+    focus: true,
   },
   {
     id: 'gcp',
@@ -285,6 +299,41 @@ export const skills: Skill[] = [
     category: 'tools',
     level: 'advanced',
     icon: '/assets/images/skills/linux.svg',
+    focus: true,
+  },
+  {
+    id: 'github-actions',
+    name: 'GitHub Actions',
+    category: 'tools',
+    level: 'advanced',
+    focus: true,
+  },
+  {
+    id: 'playwright',
+    name: 'Playwright',
+    category: 'tools',
+    level: 'advanced',
+    focus: true,
+  },
+  {
+    id: 'n8n',
+    name: 'n8n',
+    category: 'tools',
+    level: 'advanced',
+    focus: true,
+  },
+  {
+    id: 'claude-api',
+    name: 'Claude API',
+    category: 'tools',
+    level: 'advanced',
+    focus: true,
+  },
+  {
+    id: 'openai-api',
+    name: 'OpenAI API',
+    category: 'tools',
+    level: 'advanced',
     focus: true,
   },
   {

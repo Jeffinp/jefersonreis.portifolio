@@ -62,7 +62,6 @@ export function SEOHead({
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImageUrl} />
-      <meta name="twitter:creator" content="@jefersonreis" />
 
       {/* Alternate Languages */}
       <link rel="alternate" hrefLang="pt" href={`${siteUrl}/pt`} />

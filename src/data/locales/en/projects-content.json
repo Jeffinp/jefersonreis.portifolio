@@ -1,5 +1,7 @@
 {
   "uniagenda-web": {
+    "thumbnailAlt": "UniAgenda — Web platform login screen",
+    "imageAlts": ["Login screen of the UniAgenda web platform"],
     "title": "UniAgenda — Web Platform",
     "description": "Academic events and calendar platform with role-based access control (student, guardian, coordinator and admin) — React 19 running in production",
     "longDescription": "UniAgenda is the web platform that centralizes the academic calendar of an educational institution: coordinators publish events per class, students and guardians follow everything in a single calendar, and the coordination team manages institutions, classes and relationships without ever touching the database.\n\nThe frontend is a React 19 SPA with react-router-dom 7 and SCSS, deployed to Vercel at agendauni.com.br. Access control runs on two routing layers: PrivateRoute (valid session) and RoleRoute (role + class relationship), so a guardian only sees the class they are linked to while a coordinator sees them all.\n\nThe admin panel covers the client's entire operation across three hierarchical tabs — institutions (with logo upload), classes and coordinations — plus user CRUD with TanStack Table, single-use token password reset and a global gate that forces a password change on first login. Every request goes through per-resource API modules, with automatic session refresh via httpOnly cookie and a 30-day sliding session. Critical flows are covered by Playwright E2E tests.",
@@ -40,6 +42,8 @@
     ]
   },
   "uniagenda-mobile": {
+    "thumbnailAlt": "UniAgenda — Event list in the mobile app",
+    "imageAlts": ["Event list grouped by date", "Monthly calendar with event days highlighted", "October calendar with category markers", "Day event details with a mark-as-seen option"],
     "title": "UniAgenda — Mobile App",
     "description": "iOS and Android app on Expo SDK 57 with all 19 platform screens, JWT in secure storage and FCM push with deep links",
     "longDescription": "The UniAgenda mobile app for iOS and Android, built with Expo SDK 57, React Native 0.86, React 19 and TypeScript, using expo-router with route groups that mirror the same role guards as the web app.\n\nThe app ports all 19 platform screens — including the admin panel — adapting the interaction for mobile: what is a table on the web becomes a card list in a FlatList. The API layer shares the web frontend's contracts and JWT refresh flow, and the web visual identity was carried over from SCSS to StyleSheet.\n\nSession security follows a strict rule: the JWT lives only in expo-secure-store (keychain/keystore), never in AsyncStorage — which is restricted to non-sensitive, timestamped read cache. Push notifications use @react-native-firebase/messaging with a real FCM token on both platforms, registered on the backend, and every notification carries a deep link that opens the corresponding event directly. Distribution runs through EAS Build/Submit with a custom development build (Android push has not worked in Expo Go since SDK 53).",
@@ -158,8 +162,8 @@
     "thumbnailAlt": "Personal Portfolio",
     "imageAlts": ["Skills"],
     "title": "Personal Portfolio",
-    "description": "Personal portfolio built with Next.js 16.1, React 19.2, TypeScript 5 and a modern component architecture",
-    "longDescription": "Modern portfolio built on a current stack: Next.js 16.1.6 (App Router), React 19.2, TypeScript 5 and Tailwind CSS v4. The project uses next-intl for internationalization (PT/EN), Radix UI for accessible primitives, Framer Motion for animation, Embla Carousel for interactive components, validation with React Hook Form + Zod and style organization with tailwind-merge and class-variance-authority."
+    "description": "Personal portfolio built with Next.js 16.2, React 19.2, TypeScript 6 and a modern component architecture",
+    "longDescription": "Modern portfolio built on a current stack: Next.js 16.2 (App Router), React 19.2, TypeScript 6 and Tailwind CSS v4. The project uses next-intl for internationalization (PT/EN), Radix UI for accessible primitives, Framer Motion for animation, Embla Carousel for interactive components, validation with React Hook Form + Zod and style organization with tailwind-merge and class-variance-authority."
   },
   "ricardodias": {
     "title": "Ricardo Dias",
@@ -299,6 +303,8 @@
     ]
   },
   "carematch-admin": {
+    "thumbnailAlt": "CareMatch Admin — Operations dashboard",
+    "imageAlts": ["Operations dashboard with KPIs, pending approvals and platform status"],
     "title": "CareMatch Admin",
     "description": "CareMatch admin panel for professional approval and compliance — React 19, Refine 5, Ant Design 6 and Vite",
     "longDescription": "CareMatch's internal admin panel, used by the operations team to approve professionals, review documents and manage compliance. As CTO, I defined the architecture and the data contract with the backend.\n\nA SPA built with React 19 + Vite and Refine 5 (a headless admin framework) on top of Ant Design 6, with TanStack Query (through Refine) and a custom Axios dataProvider consuming the .NET backend's administrative API (/api/v1/admin) with JWT authentication.\n\nThe core is professional approval with dynamic validation: the approve button only enables when there are no rejected documents, an identity document (RG or CNH) is present, and a professional registration exists for the specialties that require one — with a tooltip explaining exactly what is missing. The detail modal refetches automatically after approving/rejecting each document, with per-item loading. It also includes a KPI dashboard (users, professionals, pending approvals, iOS/Android split), registry-check management (Didit/InfoSimples) and auditing.",
@@ -317,6 +323,8 @@
     ]
   },
   "agata-martins-advocacia": {
+    "thumbnailAlt": "Ágata Martins Advocacia — Extrajudicial divorce page",
+    "imageAlts": ["Online extrajudicial divorce page", "Home of the Ágata Martins Advocacia institutional website"],
     "title": "Ágata Martins Law Firm",
     "description": "High-performance corporate website for a law firm — Next.js 15, React 19, custom design system and conversion focus",
     "longDescription": "Modern corporate website for the Ágata Martins law firm, which focuses on family and civil law. Built from scratch with Next.js 15.5 (App Router) and React 19, leveraging React Server Components and static generation to hand Google pure HTML before hydration.\n\nThe visual identity was designed around Marsala (#692046) and Gold (#D4AF37), conveying seriousness and prestige, with a design system based on design tokens (CSS variables) that allows a full rebrand by editing a single file.\n\nThe SWC compiler strips console.logs in production and surgically minifies the JS bundle, speeding up First Contentful Paint. Images are processed on the fly by Sharp into WebP/AVIF tailored to the visitor's device.\n\nA sticky header with a practice-areas dropdown and strategic WhatsApp CTAs, an expandable FAQ and funnel-shaped smooth scrolling guide the user toward conversion. Google Analytics and Facebook SDK integration prepare the site for paid traffic campaigns with full click and drop-off tracking.",
@@ -464,6 +472,111 @@
       "Classification into 10 statuses with GPT-4o-mini and audio transcription via Whisper",
       "Resilient parallel workflows: timeout, post-call confirmation, health check and connection monitor",
       "Proactive detection of silent failures preventing lead loss"
+    ]
+  },
+  "brasa": {
+    "thumbnailAlt": "Brasa — Desktop client with a conversation, pinned message and reactions",
+    "imageAlts": ["Native desktop client with conversations, pinned message and reactions", "Message action menu: react, reply, pin and forward", "Brasa presentation and download website"],
+    "title": "Brasa — Real-Time Communication",
+    "description": "Real-time chat and voice platform with native Rust clients (desktop and mobile), a .NET 10 API, a Rust WebSocket gateway and LiveKit media",
+    "longDescription": "Brasa is a real-time communication platform — servers, channels, direct messages, voice, camera and screen sharing — designed to be light, secure and native instead of yet another packaged web app. The interface is available in seven languages.\n\nThe clients are native: desktop uses Rust with iced (software or GPU rendering) and mobile uses Rust with Slint, starting with Android. The engineering goal is a client that uses 20 to 40 MB of RAM when idle in light mode.\n\nOn the server side, a C# / ASP.NET Core (.NET 10) API handles REST, authentication, business rules and billing, while a Rust gateway (axum + tokio) handles only the real-time WebSocket transport. The API and the gateway talk through NATS, persistence is PostgreSQL 18 and media (voice, camera and screen) goes through a LiveKit SFU with native WebRTC. Official plugins run in WebAssembly, isolated from the core.\n\nThe contract between languages is verified: the same JSON contract files are validated by tests in both C# and Rust, so the API, gateway and clients cannot drift apart without breaking the suite. The whole server comes up with a single docker compose, and CI covers unit, integration and end-to-end tests plus clippy with warnings as errors.",
+    "role": "Creator and Architect",
+    "challenges": [
+      "Native desktop client in Rust targeting 20–40 MB of RAM when idle in light mode",
+      "WebSocket gateway split from the API: transport in Rust, business rules in .NET, linked by NATS without coupling the two stacks",
+      "Voice, camera and screen sharing through a LiveKit SFU and native WebRTC, with the media service admin key never exposed to the client",
+      "A single contract between C# and Rust: contract JSON validated by both suites to prevent silent protocol drift",
+      "WebAssembly plugins isolated from the core and a seven-language interface maintained by i18n scripts"
+    ],
+    "results": [
+      "Native desktop and Android clients from the same Rust ecosystem, with the full server coming up in a single docker compose",
+      "~15 ms message latency measured on localhost (one sample, to be reconfirmed in production)",
+      "Three-level test suite (unit, contract and end-to-end) with warning-free clippy in CI",
+      "Technical documentation organized by topic, with performance measurements on record"
+    ]
+  },
+  "crie-voce": {
+    "title": "Crie Você — AI Art Maker",
+    "description": "Mobile app that turns a product photo into a promotional graphic with Claude + gpt-image — Expo SDK 56, Supabase and Edge Functions",
+    "longDescription": "Crie Você is a mobile app for small business owners aged 50+ that turns a product photo into a professional promotional graphic (Feed, Stories and WhatsApp) in seconds, applying the business's visual identity. The interface was designed for this audience: large buttons, a linear flow and plain language.\n\nGeneration uses two AIs with separate roles: Claude acts as art director, reading the business profile (niche, colors, logo) and writing the ideal prompt; gpt-image-1.5 receives the real product photo plus that prompt and composes the final art with text and price. When the user doesn't approve, they describe the adjustment in Portuguese and the art is iteratively refined from the current version. An AI Consultant suggests a daily idea tied to the niche and the day of the week.\n\nThe keys for both APIs never ship in the app: every secret call runs in Supabase Edge Functions (Deno), with Auth, Postgres with RLS and Storage in the same backend. The app is Expo SDK 56 with expo-router and strict TypeScript, and builds go out through EAS.",
+    "role": "Architect and Full Stack Developer",
+    "challenges": [
+      "Splitting roles between the AIs: Claude as art director writing the prompt and gpt-image-1.5 as the executor editing the real product photo",
+      "Keeping secret keys out of the app bundle, concentrating every paid call in Edge Functions with RLS on the database",
+      "Iterative refinement in natural language: regenerating from the current art and the previous prompt instead of starting over",
+      "UX for a 50+ audience: linear flow, large buttons and jargon-free vocabulary"
+    ],
+    "results": [
+      "Complete flow from business setup to approved art, with gallery, download and sharing",
+      "Daily AI Consultant that creates art suggestions by niche and day of the week with one tap",
+      "Single Supabase backend (Auth, RLS database, Storage and Edge Functions) with generation costs documented",
+      "Build and distribution pipeline via EAS for Android and iOS"
+    ]
+  },
+  "zyra": {
+    "title": "Zyra — Local Cognitive AI",
+    "description": "Autonomous AI that reasons over a knowledge graph with traceable sources, no LLM and 100% local on CPU — Python, SQLite and embeddings",
+    "longDescription": "Zyra is a cognitive AI built from scratch on a premise opposite to LLMs: intelligence comes from the structure of knowledge, not the size of the model. It is not an LLM wrapper — reasoning is explicit and auditable, done by Python code that walks a graph of entities and typed relations, each with a weight and a source.\n\nThe system has two planes. The reactive plane answers (Input → Encoder → Reasoner → Composer → Output). The autonomous plane thinks on its own on a 30-second tick: it ingests new documents from an inbox, consumes a thought queue, detects contradictions in the graph and generates derived questions to resolve them. Every claim can be traced back to its original source, and Zyra says \"I don't know\" when there is no evidence.\n\nKnowledge lives in SQLite with embeddings, which enables semantic retrieval running 100% local on CPU, with no external API. In the current version (0.3, Deep Retrieval Stack) it learns at runtime from PDFs and texts, and its behavior is controlled by commands such as /teach, /inbox, /learn, /confidence and /sources.",
+    "role": "Creator and Engineer",
+    "challenges": [
+      "Explicit, auditable reasoning over a graph, with no opaque weights: every conclusion points to its original source",
+      "Autonomous loop that ingests knowledge, detects contradictions and generates its own questions without human prompting",
+      "Semantic retrieval running 100% local on CPU, with no external API dependency"
+    ],
+    "results": [
+      "Working local AI that learns at runtime from PDFs and texts",
+      "Contradiction detection and opinions with a confidence level and cited sources",
+      "Version 0.3 with a deep retrieval stack and an automated test base"
+    ]
+  },
+  "iacall": {
+    "title": "IAcall — Voice Translator for Discord",
+    "description": "Rust bots that translate PT-BR ↔ EN speech in real time on a Discord call, with captions and a cost kill-switch",
+    "longDescription": "IAcall translates the speech on a Discord call in real time: what you say in Portuguese comes out in English, and what the other person says in English comes out in Portuguese, with captions for both directions in a text channel.\n\nThe architecture uses two bots in the same voice channel, one per direction, each with its own session of OpenAI's gpt-realtime-translate model. Each participant locally mutes the bot for the language they don't want to hear — Discord's local mute only affects whoever muted, so no per-user routing logic is needed.\n\nThe project is a Rust workspace with two crates: translator-core, which talks to the translation API (24 kHz mono PCM16 audio), and discord-bot, which handles the voice connection and the /join and /leave commands. Since real-time translation is billed per minute, a kill-switch (SESSION_MAX_MINUTES) shuts the sessions down after the limit, protecting against leaving the bot running.",
+    "role": "Creator and Developer",
+    "challenges": [
+      "Simultaneous two-way translation with two independent sessions (PT→EN and EN→PT) and no echo between the bots",
+      "Audio routing solved by Discord's local mute, with no per-user logic on the server",
+      "Cost control for a per-minute-billed API, with a configurable session limit"
+    ],
+    "results": [
+      "Real-time voice translation on a Discord call with captions in both directions",
+      "Rust workspace with the translation core isolated from the bot, testable with a WAV file example",
+      "Cost kill-switch preventing forgotten running sessions"
+    ]
+  },
+  "black-hole-rs": {
+    "thumbnailAlt": "Black Hole RS — Black hole with accretion disk and curvature grid",
+    "imageAlts": ["Real-time simulation with gravitational lensing, accretion disk and curvature grid"],
+    "title": "Black Hole RS",
+    "description": "Real-time simulation of a Schwarzschild black hole with GPU geodesic ray tracing — Rust, wgpu and WGSL",
+    "longDescription": "Real-time simulation of a Schwarzschild black hole, written in Rust with wgpu. Light is traced on the GPU by a WGSL compute shader that integrates null geodesics with adaptive-step RK4, producing gravitational lensing, an accretion disk with Doppler beaming and gravitational redshift, a distorted star background and a curvature grid based on the Flamm paraboloid.\n\nThe code works in geometric units (G = c = 1, Schwarzschild radius = 1): deflection is integrated from the acceleration a = −(3/2) h² r̂ / r⁴, the disk runs from the innermost stable orbit (3 r_s) to 12 r_s with temperature proportional to r^(−3/4), and Doppler beaming follows (1 + v·cosθ)^(−3). The camera orbits with the mouse, zooms with the scroll wheel and switches between high and light quality at runtime. Inspired by a C++/OpenGL project, here rewritten in Rust with the graphics backend chosen by wgpu (Vulkan, DX12 or Metal).",
+    "role": "Creator",
+    "challenges": [
+      "Integrating null geodesics per pixel on the GPU with adaptive-step RK4 proportional to (r − r_s)",
+      "Doppler beaming and gravitational redshift applied to the accretion disk without prohibitive real-time cost",
+      "Runtime quality switching to run on less powerful GPUs"
+    ],
+    "results": [
+      "Interactive real-time simulation with physically motivated gravitational lensing and accretion disk",
+      "Curvature grid (Flamm embedding) overlay to visualize the geometry of spacetime",
+      "Code portable across Vulkan, DX12 and Metal thanks to wgpu, with tests via cargo test"
+    ]
+  },
+  "vex-lang": {
+    "title": "Vex Lang",
+    "description": "Systems programming language compiled through LLVM, with ownership without a borrow checker — lexer, parser, type checker and codegen in Rust",
+    "longDescription": "Vex is a systems programming language under active development, aiming to be fast like C++, safe like Rust and readable like Python. It compiles to a native binary (Linux and Windows) through LLVM, with no garbage collector.\n\nThe memory model combines generational references (inspired by Vale) with optional linear types (inspired by Austral) for critical resources, avoiding the cognitive cost of the borrow checker. Following Zig's principle, there is no hidden control flow: no implicit exceptions and no invisible allocations.\n\nThe compiler, written in Rust, already has an end-to-end MVP: lexer (logos), hand-written Pratt parser, name resolution with HIR, bidirectional type checker, MIR as a CFG and LLVM codegen with a linker — `vex run examples/fib.vex` prints 55. Still missing are ownership analysis, a formatter, a formal stdlib, an LSP and benchmarks, all mapped on the roadmap.",
+    "role": "Creator and Compiler Engineer",
+    "challenges": [
+      "Hybrid ownership model (generational references + linear types) without the rigidity of the borrow checker",
+      "Bidirectional type checker with local inference and clear error messages",
+      "Full compilation pipeline: lexer → parser → HIR → MIR → LLVM → native binary"
+    ],
+    "results": [
+      "End-to-end MVP running real programs (recursion, structs, methods and arrays)",
+      "Native compilation for Linux and Windows via LLVM",
+      "Open source under the MIT license, with design documentation and a phased roadmap"
     ]
   }
 }
