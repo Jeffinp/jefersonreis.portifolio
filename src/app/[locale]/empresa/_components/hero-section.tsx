@@ -3,7 +3,7 @@
 import { useRef } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { Download, ArrowRight } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { AuroraBackground } from '@/components/ui/aurora-background'
@@ -11,6 +11,10 @@ import { useReducedMotion } from '@/hooks/ui/use-reduced-motion'
 
 export function HeroSection() {
   const t = useTranslations('hero.empresa')
+  const resume =
+    useLocale() === 'en'
+      ? 'Jeferson-Reis-Full-Stack-Developer.pdf'
+      : 'Jeferson-Reis-Desenvolvedor-Full-Stack.pdf'
   const heroRef = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
 
@@ -105,8 +109,8 @@ export function HeroSection() {
               </Button>
               <Button size="lg" variant="outline" className="btn-shine" asChild>
                 <a
-                  href="/assets/pdf/Jeferson-Reis-CTO-2026.pdf"
-                  download="Jeferson-Reis-CTO-2026.pdf"
+                  href={`/assets/pdf/${resume}`}
+                  download={resume}
                 >
                   <Download className="mr-2 h-5 w-5" aria-hidden="true" />
                   {t('cta.secondary')}
