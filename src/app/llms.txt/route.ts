@@ -14,7 +14,7 @@ export function GET() {
   const lines = [
     '# Jeferson Reis',
     '',
-    '> Desenvolvedor Full Stack com 9+ anos de experiência em .NET, Rust, Next.js e React Native. CTO da CareMatch e autor do Kitsune, um sistema operacional x86_64 escrito do zero em Rust. Base em Camaçari, BA, trabalho remoto.',
+    '> Desenvolvedor Full Stack com 9+ anos de experiência em .NET, Rust, Next.js e React Native. Desenvolvedor da CareMatch e autor do Kitsune, um sistema operacional x86_64 escrito do zero em Rust. Base em Camaçari, BA, trabalho remoto.',
     '',
     '## Páginas',
     '',

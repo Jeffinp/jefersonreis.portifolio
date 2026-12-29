@@ -904,12 +904,12 @@ export const projects: Project[] = [
     description:
       'Plataforma de saúde domiciliar conectando pacientes a profissionais — backend .NET 10, app Expo/React Native, gateway realtime em Rust, PostGIS e PIX (Asaas)',
     longDescription:
-      'Como CTO e co-fundador, desenho a arquitetura e lidero a engenharia da CareMatch — plataforma que conecta pacientes a cuidadores, técnicos de enfermagem e enfermeiros para atendimento domiciliar, com todo profissional verificado (identidade, antecedentes e registro no conselho) antes de atender.\n\nBackend (.NET 10 / ASP.NET Core): Clean Architecture em C# com Entity Framework Core 10 sobre PostgreSQL 18 + PostGIS 3.6. MediatR para o pipeline de casos de uso, FluentValidation e autenticação JWT (access curto + refresh) com Argon2id e blacklist em Redis. Domínios de agendamentos/plantões (12h–48h), preço dinâmico multifator, pagamentos, chat, moderação, compliance e auditoria.\n\nGateway realtime em Rust: o chat e a presença usam um microserviço próprio em Rust (axum/tokio) que cuida só do transporte WebSocket (validação de JWT, grupos em memória e fan-out via Redis), enquanto o .NET mantém persistência, moderação e ACL. A ponte é feita por canais Redis (o .NET publica em rt:{group}, o gateway entrega ao grupo), derrubando drasticamente o consumo de RAM por conexão e eliminando pausas de GC sob pico.\n\nApp Mobile (Expo SDK 56 / React Native 0.85 / React 19): Expo Router com rotas tipadas, Zustand com persistência seletiva, tokens apenas em expo-secure-store, pagamento PIX via QR Code e chat em tempo real. Cobre onboarding com 2FA e KYC, busca geoespacial de profissionais, agendamento de plantões com preview de preço, painel do profissional e avaliações bidirecionais.\n\nIntegrações: Asaas (PIX com cobrança, split de comissão e DICT), Didit (KYC), InfoSimples (antecedentes + verificação de registro nos conselhos), Twilio Verify (OTP), Evolution API (WhatsApp self-hosted), Expo Push e SendGrid. Observabilidade com Prometheus e Sentry, deploy dockerizado em VPS.',
+      'Como desenvolvedor e cofundador, desenho a arquitetura e construo a CareMatch — plataforma que conecta pacientes a cuidadores, técnicos de enfermagem e enfermeiros para atendimento domiciliar, com todo profissional verificado (identidade, antecedentes e registro no conselho) antes de atender.\n\nBackend (.NET 10 / ASP.NET Core): Clean Architecture em C# com Entity Framework Core 10 sobre PostgreSQL 18 + PostGIS 3.6. MediatR para o pipeline de casos de uso, FluentValidation e autenticação JWT (access curto + refresh) com Argon2id e blacklist em Redis. Domínios de agendamentos/plantões (12h–48h), preço dinâmico multifator, pagamentos, chat, moderação, compliance e auditoria.\n\nGateway realtime em Rust: o chat e a presença usam um microserviço próprio em Rust (axum/tokio) que cuida só do transporte WebSocket (validação de JWT, grupos em memória e fan-out via Redis), enquanto o .NET mantém persistência, moderação e ACL. A ponte é feita por canais Redis (o .NET publica em rt:{group}, o gateway entrega ao grupo), derrubando drasticamente o consumo de RAM por conexão e eliminando pausas de GC sob pico.\n\nApp Mobile (Expo SDK 56 / React Native 0.85 / React 19): Expo Router com rotas tipadas, Zustand com persistência seletiva, tokens apenas em expo-secure-store, pagamento PIX via QR Code e chat em tempo real. Cobre onboarding com 2FA e KYC, busca geoespacial de profissionais, agendamento de plantões com preview de preço, painel do profissional e avaliações bidirecionais.\n\nIntegrações: Asaas (PIX com cobrança, split de comissão e DICT), Didit (KYC), InfoSimples (antecedentes + verificação de registro nos conselhos), Twilio Verify (OTP), Evolution API (WhatsApp self-hosted), Expo Push e SendGrid. Observabilidade com Prometheus e Sentry, deploy dockerizado em VPS.',
     category: 'mobile',
     status: 'in-progress',
     featured: true,
     order: 1,
-    role: 'CTO & Co-Founder',
+    role: 'Cofundador e Desenvolvedor',
     client: 'CareMatch',
     liveUrl: 'https://www.carematch.com.br/',
     thumbnail: {
@@ -1001,12 +1001,12 @@ export const projects: Project[] = [
     description:
       'Landing institucional da CareMatch — Next.js 16, React 19, Tailwind v4, SEO com JSON-LD e GEO para motores de IA',
     longDescription:
-      'Site institucional da CareMatch, construído como vitrine do produto e porta de entrada para download do app. Como CTO, defini a stack e o padrão de SEO/conteúdo.\n\nDesenvolvido com Next.js 16 (App Router) e React 19, estilizado com Tailwind CSS v4 (configuração CSS-first com @theme tokens) e componentes shadcn/ui. Inclui páginas para pacientes e profissionais, tarifas transparentes (plantões de 12h a 48h, comissão e taxa operacional explícitas), FAQ, segurança/compliance e termos.\n\nO diferencial é a camada de descoberta: SEO estruturado com JSON-LD (Organization, WebSite, FAQPage, Service, MobileApplication) e GEO (Generative Engine Optimization) — robots com allowlist explícito para crawlers de IA (GPTBot, ClaudeBot, Perplexity-Bot) e um llms.txt curado, tornando o site citável por assistentes de IA além da indexação tradicional do Google. Dark mode via next-themes, acessibilidade (foco visível, prefers-reduced-motion) e deploy contínuo na Vercel.',
+      'Site institucional da CareMatch, construído como vitrine do produto e porta de entrada para download do app. Como desenvolvedor, defini a stack e o padrão de SEO/conteúdo.\n\nDesenvolvido com Next.js 16 (App Router) e React 19, estilizado com Tailwind CSS v4 (configuração CSS-first com @theme tokens) e componentes shadcn/ui. Inclui páginas para pacientes e profissionais, tarifas transparentes (plantões de 12h a 48h, comissão e taxa operacional explícitas), FAQ, segurança/compliance e termos.\n\nO diferencial é a camada de descoberta: SEO estruturado com JSON-LD (Organization, WebSite, FAQPage, Service, MobileApplication) e GEO (Generative Engine Optimization) — robots com allowlist explícito para crawlers de IA (GPTBot, ClaudeBot, Perplexity-Bot) e um llms.txt curado, tornando o site citável por assistentes de IA além da indexação tradicional do Google. Dark mode via next-themes, acessibilidade (foco visível, prefers-reduced-motion) e deploy contínuo na Vercel.',
     category: 'web',
     status: 'completed',
     featured: true,
     order: 5,
-    role: 'CTO & Co-Founder',
+    role: 'Cofundador e Desenvolvedor',
     client: 'CareMatch',
     liveUrl: 'https://www.carematch.com.br/',
     thumbnail: {
@@ -1063,12 +1063,12 @@ export const projects: Project[] = [
     description:
       'Painel administrativo da CareMatch para aprovação de profissionais e compliance — React 19, Refine 5, Ant Design 6 e Vite',
     longDescription:
-      'Painel administrativo interno da CareMatch, usado pela operação para aprovar profissionais, revisar documentos e gerir compliance. Como CTO, defini a arquitetura e o contrato de dados com o backend.\n\nSPA construída com React 19 + Vite e Refine 5 (framework headless de admin) sobre Ant Design 6, com TanStack Query (via Refine) e um dataProvider customizado em Axios que consome a API administrativa do backend .NET (/api/v1/admin) com autenticação JWT.\n\nO núcleo é a aprovação de profissionais com validação dinâmica: o botão de aprovar só habilita quando não há documentos rejeitados, há documento de identidade (RG ou CNH) e existe registro profissional para as especialidades que o exigem — com tooltip explicando exatamente o que falta. O modal de detalhes faz refetch automático após aprovar/rejeitar cada documento, com loading por item. Inclui ainda dashboard de KPIs (usuários, profissionais, aprovações pendentes, distribuição iOS/Android), gestão de registry-checks (Didit/InfoSimples) e auditoria.',
+      'Painel administrativo interno da CareMatch, usado pela operação para aprovar profissionais, revisar documentos e gerir compliance. Como desenvolvedor, defini a arquitetura e o contrato de dados com o backend.\n\nSPA construída com React 19 + Vite e Refine 5 (framework headless de admin) sobre Ant Design 6, com TanStack Query (via Refine) e um dataProvider customizado em Axios que consome a API administrativa do backend .NET (/api/v1/admin) com autenticação JWT.\n\nO núcleo é a aprovação de profissionais com validação dinâmica: o botão de aprovar só habilita quando não há documentos rejeitados, há documento de identidade (RG ou CNH) e existe registro profissional para as especialidades que o exigem — com tooltip explicando exatamente o que falta. O modal de detalhes faz refetch automático após aprovar/rejeitar cada documento, com loading por item. Inclui ainda dashboard de KPIs (usuários, profissionais, aprovações pendentes, distribuição iOS/Android), gestão de registry-checks (Didit/InfoSimples) e auditoria.',
     category: 'web',
     status: 'in-progress',
     featured: true,
     order: 14,
-    role: 'CTO & Co-Founder',
+    role: 'Cofundador e Desenvolvedor',
     client: 'CareMatch',
     thumbnail: {
       url: '/assets/images/projects/web/project-carematch-admin/dashboard.webp',
@@ -1725,11 +1725,9 @@ export const projects: Project[] = [
   {
     id: 'zyra',
     slug: 'zyra',
-    title: 'Zyra — IA Cognitiva Local',
-    description:
-      'IA autônoma que raciocina sobre um grafo de conhecimento com fontes rastreáveis, sem LLM e 100% local em CPU — Python, SQLite e embeddings',
-    longDescription:
-      'A Zyra é uma IA cognitiva construída do zero com uma premissa oposta à dos LLMs: a inteligência vem da estrutura do conhecimento, não do tamanho do modelo. Ela não é um wrapper de LLM — o raciocínio é explícito e auditável, feito por código Python que percorre um grafo de entidades e relações tipadas, cada uma com peso e fonte.\n\nO sistema tem dois planos. O plano reativo responde (Input → Encoder → Reasoner → Composer → Output). O plano autônomo pensa sozinho em um tick de 30 segundos: ingere novos documentos de uma caixa de entrada, consome uma fila de pensamentos, detecta contradições no grafo e gera perguntas derivadas para resolvê-las. Toda afirmação pode ser rastreada até a fonte original, e a Zyra diz "não sei" quando não há evidência.\n\nO conhecimento fica em SQLite com embeddings, o que permite recuperação semântica rodando 100% local em CPU, sem API externa. Na versão atual (0.3, Deep Retrieval Stack) ela aprende em runtime a partir de PDFs e textos, e o comportamento é controlado por comandos como /teach, /inbox, /learn, /confidence e /sources.',
+    title: 'Zyra — IA própria treinada do zero',
+    description: 'Modelo de linguagem em português treinado do zero, sem pesos pré-treinados de terceiros — PyTorch, tokenizer próprio e pipeline de dados',
+    longDescription: 'A Zyra é uma IA em português treinada do zero: nenhum peso pré-treinado de terceiros entra no modelo. Os Transformers e o tokenizer BPE são implementados em PyTorch e treinados com dados próprios.\n\nA arquitetura está em transição: a versão de modelos pequenos por domínio, com um roteador, está sendo substituída por um modelo denso único de 151 milhões de parâmetros, ainda em andamento.\n\nO pipeline de dados é próprio: coletor que respeita robots.txt, limpeza, deduplicação, proveniência e revisão humana antes do treino. Ela pesquisa na Wikipedia e cita a fonte, faz contas com uma calculadora em Rust e é avaliada por um conjunto fixo de 201 casos.',
     category: 'system',
     status: 'in-progress',
     featured: false,
@@ -1738,33 +1736,29 @@ export const projects: Project[] = [
     images: [],
     tags: [
       { id: 'python', label: 'Python', color: 'bg-blue-700' },
-      {
-        id: 'knowledge-graph',
-        label: 'Grafo de Conhecimento',
-        color: 'bg-emerald-600',
-      },
-      { id: 'sqlite', label: 'SQLite', color: 'bg-sky-600' },
-      { id: 'embeddings', label: 'Embeddings', color: 'bg-purple-600' },
+      { id: 'pytorch', label: 'PyTorch', color: 'bg-orange-700' },
+      { id: 'llm', label: 'Modelo próprio', color: 'bg-purple-600' },
+      { id: 'rust', label: 'Rust', color: 'bg-orange-700' },
     ],
     technologies: [
-      'Python 3.11',
-      'SQLite',
-      'sentence-transformers (embeddings)',
-      'Grafo de conhecimento tipado',
-      'Loop autônomo em background',
+      'Python',
+      'PyTorch',
+      'Tokenizer BPE próprio',
+      'Rust (calculadora)',
+      'Pipeline de dados próprio',
       'Testes automatizados',
     ],
     teamSize: 1,
     startDate: '2026',
     challenges: [
-      'Raciocínio explícito e auditável sobre grafo, sem pesos opacos: cada conclusão aponta para a fonte original',
-      'Loop autônomo que ingere conhecimento, detecta contradições e gera as próprias perguntas sem prompt humano',
-      'Recuperação semântica rodando 100% local em CPU, sem dependência de API externa',
+      'Treinar do zero em uma GPU doméstica, onde o gargalo é a qualidade e o volume dos dados',
+      'Construir o pipeline de dados com proveniência, licença e revisão humana',
+      'Medir a qualidade com uma régua fixa, porque a loss de validação não basta',
     ],
     results: [
-      'IA funcional e local que aprende em runtime a partir de PDFs e textos',
-      'Detecção de contradições e opinião com nível de confiança e fontes citadas',
-      'Versão 0.3 com stack de recuperação profunda e base de testes automatizados',
+      'Transformer e tokenizer treinados do zero',
+      'Cerca de 4,6 bilhões de tokens filtrados para o modelo de 151 M',
+      'Régua de avaliação com 201 casos',
     ],
   },
 

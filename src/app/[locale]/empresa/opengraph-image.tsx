@@ -8,12 +8,12 @@ const COPY = {
   pt: {
     role: 'Desenvolvedor Full Stack',
     line: '.NET · Rust · Next.js · React Native',
-    badge: 'CTO da CareMatch · autor do Kitsune OS',
+    badge: 'Desenvolvedor da CareMatch · autor do Kitsune OS',
   },
   en: {
     role: 'Full-Stack Developer',
     line: '.NET · Rust · Next.js · React Native',
-    badge: 'CTO at CareMatch · author of Kitsune OS',
+    badge: 'Developer at CareMatch · author of Kitsune OS',
   },
 } as const
 
